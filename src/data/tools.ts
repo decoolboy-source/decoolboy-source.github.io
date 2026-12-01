@@ -66,6 +66,28 @@ export const TOOLS: Tool[] = [
     dataIO: 'Hub → Dự án: "Sao lưu ngay" và "Khôi phục từ file sao lưu" cho cả 4 trạm.',
   },
   {
+    repo: 'VESSELcalc',
+    slug: 'tinh-ben-binh-ap-luc',
+    name: 'Tính bền & thể tích bình áp lực',
+    group: 'Lạnh công nghiệp',
+    summary: 'Tính nhanh chiều dày vỏ và đầu bình áp lực, thể tích theo mức lỏng, bảng hiệu chuẩn, khối lượng và tôn cần mua cho bình đứng hoặc bình nằm.',
+    features: [
+      'Bốn kiểu đầu bình: elip 2:1, chỏm cầu F&D, bán cầu, phẳng; nhập đường kính trong hoặc ngoài, chiều dài tổng thể hoặc thân T–T.',
+      'Chiều dày yêu cầu vỏ và đầu, tự chọn tôn thương mại, áp suất cho phép và hệ số sử dụng theo tôn chọn; diễn giải công thức thay số.',
+      'Tính đến ăn mòn, dung sai âm của tôn, độ mỏng khi dập đầu và áp thủy tĩnh cột lỏng; kiểm tra thử áp lực thủy lực.',
+      'Thể tích theo mức lỏng (kéo thanh trượt trên hình vẽ), tìm mức lỏng theo % thể tích, bảng hiệu chuẩn xuất CSV.',
+      'Khối lượng rỗng, vận hành, đầy nước; số tấm tôn vỏ, phôi đầu bình, diện tích sơn – bảo ôn.',
+      'Báo cáo A4 in hoặc lưu PDF; cảnh báo nhiệt độ thấp, vượt phạm vi công thức, bình thuộc diện kiểm định.',
+    ],
+    basis: [
+      'TCVN 8366:2010 (phương pháp GOST 14249) — vỏ trụ, đầu elip, bán cầu, phẳng',
+      'ASME BPVC Section VIII Div.1 — UG-27, UG-32/Appendix 1-4, UG-34, UG-99',
+      'QCVN 01:2008/BLĐTBXH — áp suất thử thủy lực',
+    ],
+    note: 'Tính sơ bộ: chưa gồm lỗ khoét và gia cường, áp suất ngoài/chân không, gối đỡ, tải gió và động đất. Bản kiểm bền đầy đủ (có nozzle, áp suất ngoài) là Trạm 3 của Suite thiết kế kho lạnh NH3.',
+    dataIO: 'Nút "Lưu thông số" / "Mở thông số": xuất và nhập file .json; trình duyệt tự nhớ lần nhập gần nhất.',
+  },
+  {
     repo: 'ACHLCaculation',
     slug: 'tai-nhiet-hvac',
     name: 'MultiHVAC Calculator',
