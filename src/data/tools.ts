@@ -5,13 +5,28 @@
 // Nội dung lấy từ README và giao diện của từng công cụ; không tự đặt thêm tính năng.
 import type { IconName } from './icons';
 
+export type ToolGroup = 'Tính toán' | 'Máy nén' | 'Giải nhiệt' | 'Bay hơi' | 'Sổ tay';
+
+/** Thứ tự, tên đầy đủ và màu nhóm — dùng chung với ô icon app trong từng công cụ. */
+export const GROUPS: { id: ToolGroup; label: string; color: string }[] = [
+  { id: 'Tính toán', label: 'Tính toán, thiết kế', color: '#4f46e5' },
+  { id: 'Máy nén', label: 'Chọn máy nén', color: '#d0021b' },
+  { id: 'Giải nhiệt', label: 'Thiết bị giải nhiệt', color: '#d98a0b' },
+  { id: 'Bay hơi', label: 'Thiết bị bay hơi, đá vảy, trao đổi nhiệt', color: '#0e8fa3' },
+  { id: 'Sổ tay', label: 'Sổ tay, tra cứu', color: '#0f766e' },
+];
+export const groupOf = (g: ToolGroup) => GROUPS.find((x) => x.id === g)!;
+
 export interface Tool {
   repo: string;
   slug: string;
   /** Đường dẫn mở công cụ (tương đối với /<repo>/), mặc định trang gốc của repo */
   entry?: string;
   name: string;
-  group: 'Lạnh công nghiệp' | 'HVAC' | 'Tra cứu thiết bị' | 'Nhiệt động';
+  /** Nhóm theo chuẩn giao diện chung (CHUAN_UI_UX.md mục 2.1) — quyết định màu ô icon */
+  group: ToolGroup;
+  /** Icon Lucide của công cụ (CHUAN_UI_UX.md mục 5), giống icon trên thanh trên của app */
+  icon: IconName;
   summary: string;
   features: string[];
   /** Căn cứ tính toán hoặc nguồn dữ liệu, theo ghi chú trong chính công cụ */
@@ -25,8 +40,9 @@ export const TOOLS: Tool[] = [
   {
     repo: 'CSHLCaculator',
     slug: 'tai-nhiet-kho-lanh',
-    name: 'Cold Storage Heat Load Calculator (CSHL)',
-    group: 'Lạnh công nghiệp',
+    name: 'Tải lạnh kho lạnh',
+    group: 'Tính toán',
+    icon: 'warehouse',
     summary: 'Tính tải nhiệt kho lạnh, kèm thư viện tính chất sản phẩm thực phẩm, xuất báo cáo PDF và Excel.',
     features: [
       'Ba dạng mặt bằng kho: chữ nhật, khuyết góc 6 cạnh, chữ U 8 cạnh.',
@@ -49,14 +65,15 @@ export const TOOLS: Tool[] = [
     repo: 'IrsWorkflows',
     slug: 'thiet-ke-kho-lanh-nh3',
     entry: 'Hub_Shell.html',
-    name: 'Suite thiết kế kho lạnh NH3',
-    group: 'Lạnh công nghiệp',
-    summary: 'Hub Shell kết nối 4 công cụ: thiết kế hệ lạnh NH3, bình chứa NH3, bình áp lực và dự toán BOQ.',
+    name: 'Thiết kế kho lạnh NH₃',
+    group: 'Tính toán',
+    icon: 'workflow',
+    summary: 'Hub kết nối 4 trạm: chu trình lạnh NH₃, chọn cỡ bình NH₃, kiểm bền bình áp lực và khái toán chi phí.',
     features: [
-      'Trạm 1 — RefrigDesignNH3: chu trình lạnh NH3, máy nén, dàn ngưng, thiết bị phụ; quản lý nhiều dự án.',
-      'Trạm 2 — NH3 Vessel Calculator: chọn kích thước sơ bộ bình chứa, bình trung gian, economizer NH3.',
-      'Trạm 3 — Pressure Vessel Calculator: kiểm bền cơ khí bình áp lực (ASME/TCVN), nozzle, áp suất ngoài.',
-      'Trạm 4 — BOQ & Cost Estimate: khái toán chi phí đầu tư và vận hành.',
+      'Trạm 1 · Chu trình lạnh NH₃: chu trình lạnh, máy nén, dàn ngưng, thiết bị phụ; quản lý nhiều dự án.',
+      'Trạm 2 · Chọn cỡ bình NH₃: kích thước sơ bộ bình chứa, bình trung gian, economizer.',
+      'Trạm 3 · Kiểm bền bình áp lực: kiểm bền cơ khí (ASME/TCVN), nozzle, áp suất ngoài.',
+      'Trạm 4 · Khái toán chi phí: BOQ, chi phí đầu tư và vận hành.',
       'Tính xong ở trạm trước, dữ liệu tự chuyển sang trạm sau; mỗi trạm vẫn dùng độc lập được.',
     ],
     basis: [
@@ -69,7 +86,8 @@ export const TOOLS: Tool[] = [
     repo: 'VESSELcalc',
     slug: 'tinh-ben-binh-ap-luc',
     name: 'Tính bền & thể tích bình áp lực',
-    group: 'Lạnh công nghiệp',
+    group: 'Tính toán',
+    icon: 'cylinder',
     summary: 'Tính nhanh chiều dày vỏ và đầu bình áp lực, thể tích theo mức lỏng, bảng hiệu chuẩn, khối lượng và tôn cần mua cho bình đứng hoặc bình nằm.',
     features: [
       'Bốn kiểu đầu bình: elip 2:1, chỏm cầu F&D, bán cầu, phẳng; nhập đường kính trong hoặc ngoài, chiều dài tổng thể hoặc thân T–T.',
@@ -84,14 +102,15 @@ export const TOOLS: Tool[] = [
       'ASME BPVC Section VIII Div.1 — UG-27, UG-32/Appendix 1-4, UG-34, UG-99',
       'QCVN 01:2008/BLĐTBXH — áp suất thử thủy lực',
     ],
-    note: 'Tính sơ bộ: chưa gồm lỗ khoét và gia cường, áp suất ngoài/chân không, gối đỡ, tải gió và động đất. Bản kiểm bền đầy đủ (có nozzle, áp suất ngoài) là Trạm 3 của Suite thiết kế kho lạnh NH3.',
-    dataIO: 'Nút "Lưu thông số" / "Mở thông số": xuất và nhập file .json; trình duyệt tự nhớ lần nhập gần nhất.',
+    note: 'Tính sơ bộ: chưa gồm lỗ khoét và gia cường, áp suất ngoài/chân không, gối đỡ, tải gió và động đất. Bản kiểm bền đầy đủ (có nozzle, áp suất ngoài) là Trạm 3 · Kiểm bền bình áp lực của công cụ Thiết kế kho lạnh NH₃.',
+    dataIO: 'Nút "Lưu" / "Mở" trên thanh trên: xuất và nhập file .json; trình duyệt tự nhớ lần nhập gần nhất.',
   },
   {
     repo: 'ACHLCaculation',
     slug: 'tai-nhiet-hvac',
-    name: 'MultiHVAC Calculator',
-    group: 'HVAC',
+    name: 'Tải lạnh điều hòa phòng sạch, data center',
+    group: 'Tính toán',
+    icon: 'server',
     summary: 'Tính tải nhiệt, lưu lượng gió, ống gió và chọn thiết bị cho phòng sạch, trung tâm dữ liệu và phòng điện.',
     features: [
       'Ba loại không gian: phòng sạch (cleanroom), trung tâm dữ liệu (data center), phòng điện – tủ điện.',
@@ -112,7 +131,8 @@ export const TOOLS: Tool[] = [
     repo: 'MYCOMselect',
     slug: 'chon-may-nen-mycom',
     name: 'Chọn máy nén MYCOM',
-    group: 'Tra cứu thiết bị',
+    group: 'Máy nén',
+    icon: 'gauge-l',
     summary: 'Chọn máy nén trục vít MYCOM (Mayekawa) theo điều kiện vận hành, lập phiếu yêu cầu báo giá.',
     features: [
       '10 series máy nén trục vít MYCOM một cấp và hai cấp (N160VLD … N250VSD, 2016LSC, 2520LSC), môi chất NH3.',
@@ -127,7 +147,8 @@ export const TOOLS: Tool[] = [
     repo: 'BITZERselect',
     slug: 'chon-may-nen-bitzer',
     name: 'Chọn máy nén BITZER',
-    group: 'Tra cứu thiết bị',
+    group: 'Máy nén',
+    icon: 'gauge-l',
     summary: 'Chọn máy nén BITZER (HyperPAC) theo điều kiện vận hành, lập phiếu yêu cầu báo giá.',
     features: [
       '87 model HyperPAC (HP402 … HP604), môi chất R134a, R404A.',
@@ -141,7 +162,8 @@ export const TOOLS: Tool[] = [
     repo: 'GEAselect',
     slug: 'chon-may-nen-gea',
     name: 'Chọn máy nén GEA',
-    group: 'Tra cứu thiết bị',
+    group: 'Máy nén',
+    icon: 'gauge-l',
     summary: 'Chọn máy nén GEA Grasso theo điều kiện vận hành, lập phiếu yêu cầu báo giá.',
     features: [
       '20 model Grasso (dòng M, LT), môi chất R717 (NH3), R744 (CO2).',
@@ -155,7 +177,8 @@ export const TOOLS: Tool[] = [
     repo: 'PANASONICselect',
     slug: 'chon-may-nen-panasonic',
     name: 'Chọn máy nén Panasonic',
-    group: 'Tra cứu thiết bị',
+    group: 'Máy nén',
+    icon: 'gauge-l',
     summary: 'Chọn máy nén Panasonic (OCU) theo điều kiện vận hành, lập phiếu yêu cầu báo giá.',
     features: [
       '16 model OCU, môi chất R404A, R22.',
@@ -169,7 +192,8 @@ export const TOOLS: Tool[] = [
     repo: 'COPELANDselect',
     slug: 'chon-may-nen-copeland',
     name: 'Chọn máy nén Copeland',
-    group: 'Tra cứu thiết bị',
+    group: 'Máy nén',
+    icon: 'gauge-l',
     summary: 'Chọn máy nén Copeland (ZX) theo điều kiện vận hành, lập phiếu yêu cầu báo giá.',
     features: [
       '37 model ZX / ZXLD, môi chất R404A, R407F, R448A/R449A.',
@@ -183,7 +207,8 @@ export const TOOLS: Tool[] = [
     repo: 'WXRselect',
     slug: 'thiet-bi-wxr',
     name: 'Thiết bị WXR',
-    group: 'Tra cứu thiết bị',
+    group: 'Giải nhiệt',
+    icon: 'wind-l',
     summary: 'Dàn ngưng bay hơi, tháp giải nhiệt khép kín và chiller màng rơi WXR trong một app, chung một phiếu báo giá.',
     features: [
       'Dàn ngưng bay hơi kiểu tấm WXRB và kiểu ống WXRD; tháp giải nhiệt khép kín WXC.',
@@ -198,7 +223,8 @@ export const TOOLS: Tool[] = [
     repo: 'HENGANselect',
     slug: 'thiet-bi-heng-an',
     name: 'Thiết bị Heng An',
-    group: 'Tra cứu thiết bị',
+    group: 'Giải nhiệt',
+    icon: 'wind-l',
     summary: 'Dàn ngưng bay hơi và tháp giải nhiệt khép kín Heng An.',
     features: [
       'Dàn ngưng bay hơi ZHX (phức hợp lưu), ZNX (ngược dòng); tháp giải nhiệt khép kín BHX, BNX.',
@@ -212,7 +238,8 @@ export const TOOLS: Tool[] = [
     repo: 'OCEANBLUEselect',
     slug: 'thiet-bi-oceanblue',
     name: 'Thiết bị OceanBlue',
-    group: 'Tra cứu thiết bị',
+    group: 'Giải nhiệt',
+    icon: 'wind-l',
     summary: 'Dàn ngưng bay hơi OceanBlue.',
     features: [
       'Dàn ngưng bay hơi ECB (dòng chéo), ECE (ngược dòng), ECBP (kiểu tấm).',
@@ -226,7 +253,8 @@ export const TOOLS: Tool[] = [
     repo: 'EVAPCOselect',
     slug: 'thiet-bi-evapco',
     name: 'Thiết bị EVAPCO',
-    group: 'Tra cứu thiết bị',
+    group: 'Giải nhiệt',
+    icon: 'wind-l',
     summary: 'Dàn ngưng bay hơi và tháp giải nhiệt khép kín EVAPCO.',
     features: [
       'Dàn ngưng bay hơi ATC-E và C-ATC (container hóa); tháp giải nhiệt khép kín C-ATW.',
@@ -240,7 +268,8 @@ export const TOOLS: Tool[] = [
     repo: 'BACselect',
     slug: 'thiet-bi-bac',
     name: 'Thiết bị BAC',
-    group: 'Tra cứu thiết bị',
+    group: 'Giải nhiệt',
+    icon: 'wind-l',
     summary: 'Dàn ngưng bay hơi Baltimore Aircoil (BAC).',
     features: [
       'Dàn ngưng bay hơi CXV và VXC.',
@@ -254,7 +283,8 @@ export const TOOLS: Tool[] = [
     repo: 'LIANGCHIselect',
     slug: 'thiet-bi-liang-chi',
     name: 'Thiết bị Liang Chi',
-    group: 'Tra cứu thiết bị',
+    group: 'Giải nhiệt',
+    icon: 'wind-l',
     summary: 'Tháp giải nhiệt Liang Chi.',
     features: [
       'Tháp giải nhiệt LVN (dòng chảy ngược) và LBC (dạng tròn); chọn model theo lưu lượng.',
@@ -267,7 +297,8 @@ export const TOOLS: Tool[] = [
     repo: 'SNOWKEYselect',
     slug: 'thiet-bi-snowkey',
     name: 'Thiết bị Snowkey',
-    group: 'Tra cứu thiết bị',
+    group: 'Bay hơi',
+    icon: 'snowflake',
     summary: 'Máy đá vảy, silo trữ đá, hệ vận chuyển và cân đá Snowkey.',
     features: [
       'Bốc hơi đá vảy, máy đá vảy hoàn chỉnh, máy on-board (SFM).',
@@ -282,7 +313,8 @@ export const TOOLS: Tool[] = [
     repo: 'GENEGLACEselect',
     slug: 'thiet-bi-geneglace',
     name: 'Thiết bị GENEGLACE',
-    group: 'Tra cứu thiết bị',
+    group: 'Bay hơi',
+    icon: 'snowflake',
     summary: 'Máy tạo đá vảy GENEGLACE F600 / F800 / F900 / F2000.',
     features: [
       'Chọn dòng máy + biến thể (ABF/SBF, ±NH3) để xem kích thước, kết nối, PED.',
@@ -296,7 +328,8 @@ export const TOOLS: Tool[] = [
     repo: 'THERMOWAVEselect',
     slug: 'thiet-bi-thermowave',
     name: 'Thiết bị Thermowave',
-    group: 'Tra cứu thiết bị',
+    group: 'Bay hơi',
+    icon: 'snowflake',
     summary: 'Bộ trao đổi nhiệt dạng tấm Thermowave thermolineVario.',
     features: [
       'Gasketed, Modul Welded, Standardized (Frame L).',
@@ -310,7 +343,8 @@ export const TOOLS: Tool[] = [
     repo: 'RefHandbook',
     slug: 'so-tay-he-thong-lanh',
     name: 'Sổ tay hệ thống lạnh',
-    group: 'Lạnh công nghiệp',
+    group: 'Sổ tay',
+    icon: 'book-open',
     summary: 'Sổ tay kiến thức dùng chung cho mọi hãng thiết bị: nhiệt thải và cỡ dàn ngưng, áp suất ngưng cao, nước dàn ngưng, NH3 lượng nạp thấp, trao đổi nhiệt tấm.',
     features: [
       'Máy tính nhiệt thải ra dàn ngưng và năng suất danh định cần chọn theo nhiệt độ ngưng, bầu ướt (bảng hệ số R717 và HFC); lấy số từ giỏ chọn của các app máy nén MYCOM, BITZER, GEA, Copeland, Panasonic.',
@@ -331,8 +365,9 @@ export const TOOLS: Tool[] = [
     repo: 'Toolkits',
     slug: 'tra-cuu-nhiet-dong',
     entry: 'AppThermoEngine.html',
-    name: 'AppThermoEngine',
-    group: 'Nhiệt động',
+    name: 'Tra cứu tính chất nhiệt động',
+    group: 'Tính toán',
+    icon: 'thermometer',
     summary: 'Bộ tra cứu nhanh: tính chất môi chất lạnh, không khí ẩm, cỡ ống gió, tổn thất áp suất đường ống, cách nhiệt.',
     features: [
       'Tính chất môi chất: NH3, CO2, R22, R134a, R410A, R404A, R507A, R449A, R407C, R290, R600a, R1234yf, R1234ze(E), R23, R508B; nước và các dung dịch tải lạnh.',
@@ -361,10 +396,3 @@ export const TOOLS: Tool[] = [
 export const toolHref = (t: Tool) => `/${t.repo}/${t.entry ?? ''}`;
 export const toolPage = (t: Tool) => `/cong-cu/${t.slug}/`;
 export const toolImage = (t: Tool) => `/images/cong-cu/${t.slug}.webp`;
-
-export const GROUP_ICON: Record<Tool['group'], IconName> = {
-  'Lạnh công nghiệp': 'snow',
-  HVAC: 'wind',
-  'Tra cứu thiết bị': 'search',
-  'Nhiệt động': 'gauge',
-};

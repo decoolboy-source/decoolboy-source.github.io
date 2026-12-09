@@ -76,8 +76,8 @@ sitemap.xml, robots.txt, rss.xml
 | Repo | Đường dẫn | Ghi chú |
 |---|---|---|
 | namecard | /namecard/ | Namecard điện tử |
-| CSHLCaculator | /CSHLCaculator/ | Cold Storage Heat Load Calculator (CSHL) |
-| ACHLCaculation | /ACHLCaculation/ | MultiHVAC Calculator (Cleanroom / Data Center / Phòng điện) |
+| CSHLCaculator | /CSHLCaculator/ | Tải lạnh kho lạnh (CSHL) |
+| ACHLCaculation | /ACHLCaculation/ | Tải lạnh điều hòa phòng sạch, data center (trước là MultiHVAC Calculator) |
 | MYCOMselect | /MYCOMselect/ | Chọn máy nén MYCOM |
 | BITZERselect | /BITZERselect/ | Chọn máy nén BITZER (HyperPAC) |
 | GEAselect | /GEAselect/ | Chọn máy nén GEA Grasso |
@@ -92,8 +92,8 @@ sitemap.xml, robots.txt, rss.xml
 | SNOWKEYselect | /SNOWKEYselect/ | Thiết bị Snowkey: đá vảy, silo, vận chuyển, cân đá |
 | GENEGLACEselect | /GENEGLACEselect/ | Thiết bị GENEGLACE: máy tạo đá vảy |
 | THERMOWAVEselect | /THERMOWAVEselect/ | Thiết bị Thermowave: trao đổi nhiệt dạng tấm |
-| IrsWorkflows | /IrsWorkflows/ | Suite thiết kế kho lạnh NH3 (Hub Shell, 4 công cụ) |
-| Toolkits | /Toolkits/ | AppThermoEngine |
+| IrsWorkflows | /IrsWorkflows/ | Thiết kế kho lạnh NH₃ (Hub + 4 trạm) |
+| Toolkits | /Toolkits/ | Tra cứu tính chất nhiệt động (trước là AppThermoEngine) |
 | RefHandbook | /RefHandbook/ | Sổ tay hệ thống lạnh dùng chung (sổ tay riêng từng hãng nằm trong app `<HÃNG>select`) |
 | VESSELcalc | /VESSELcalc/ | Tính bền & thể tích bình áp lực (TCVN 8366 / ASME VIII-1) |
 

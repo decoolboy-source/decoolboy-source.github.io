@@ -295,6 +295,10 @@ dl.facts dt:last-of-type, dl.facts dd:last-of-type { border-bottom: 0; }
 .tool-card-body { padding: 1.1rem 1.25rem 1.2rem; position: relative; flex: 1; }
 .tool-card .icon-badge { position: absolute; top: -1.4rem; right: 1.1rem; margin: 0; box-shadow: var(--shadow-sm); background: var(--surface); }
 .tool-links { justify-content: space-between; align-items: center; }
+/* Ô icon công cụ: màu nhóm (giống ô icon trên thanh trên của từng app) */
+.icon-badge.app-badge, .tool-card .icon-badge.app-badge { background: var(--g); color: #fff; }
+.group-dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 3px; background: var(--g); margin-right: .55rem; vertical-align: .08em; }
+.tag.group-tag { background: color-mix(in srgb, var(--g) 13%, var(--surface)); color: color-mix(in srgb, var(--g) 70%, var(--text)); }
 .tool-links span { color: var(--accent); font-weight: 600; }
 /* Liên kết "Mở công cụ" nằm trên lớp phủ của thẻ để bấm được riêng */
 .tool-links .open-link { position: relative; z-index: 1; font-weight: 600; text-decoration: none; padding: .2rem .7rem; border: 1px solid var(--line); border-radius: 999px; color: var(--text); }

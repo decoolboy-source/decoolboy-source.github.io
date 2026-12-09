@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { getCollection } from 'astro:content';
 import { SITE, PROJECT_ICON } from '../data/site';
-import { TOOLS, GROUP_ICON, toolPage } from '../data/tools';
+import { TOOLS, groupOf, toolPage } from '../data/tools';
 import { website, personDoc } from '../data/schema';
 
 const projects = (await getCollection('du-an')).sort((a, b) => a.data.thuTu - b.data.thuTu);
@@ -64,10 +64,10 @@ const featuredTools = ['CSHLCaculator', 'IrsWorkflows', 'ACHLCaculation']
     <div class="grid reveal">
       {featuredTools.map((t) => (
         <article class="card">
-          <span class="icon-badge"><Icon name={GROUP_ICON[t.group]} /></span>
+          <span class="icon-badge app-badge" style={`--g:${groupOf(t.group).color}`}><Icon name={t.icon} /></span>
           <a class="stretch" href={toolPage(t)}><h3>{t.name}</h3></a>
           <p>{t.summary}</p>
-          <p class="meta"><span class="tag">{t.group}</span></p>
+          <p class="meta"><span class="tag group-tag" style={`--g:${groupOf(t.group).color}`}>{groupOf(t.group).label}</span></p>
           <span class="go"><Icon name="arrow" /></span>
         </article>
       ))}

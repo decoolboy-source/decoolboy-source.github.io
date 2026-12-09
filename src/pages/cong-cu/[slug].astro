@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
-import { TOOLS, GROUP_ICON, toolHref, toolImage, toolPage, type Tool } from '../../data/tools';
+import { TOOLS, groupOf, toolHref, toolImage, toolPage, type Tool } from '../../data/tools';
 import { breadcrumb, person } from '../../data/schema';
 
 export function getStaticPaths() {
@@ -37,9 +37,9 @@ const jsonLd = [
 <Base title={tool.name} description={tool.summary} image={toolImage(tool)} jsonLd={jsonLd}>
   <p class="breadcrumb"><a href="/cong-cu/">Công cụ</a> / {tool.name}</p>
   <header class="page-head tool-head">
-    <span class="icon-badge"><Icon name={GROUP_ICON[tool.group]} /></span>
+    <span class="icon-badge app-badge" style={`--g:${groupOf(tool.group).color}`}><Icon name={tool.icon} /></span>
     <div>
-      <p class="eyebrow">{tool.group}</p>
+      <p class="eyebrow">{groupOf(tool.group).label}</p>
       <h1>{tool.name}</h1>
       <p class="lead">{tool.summary}</p>
       <div class="actions">
@@ -90,7 +90,7 @@ const jsonLd = [
     <div class="grid reveal">
       {others.map((t) => (
         <article class="card">
-          <span class="icon-badge"><Icon name={GROUP_ICON[t.group]} /></span>
+          <span class="icon-badge app-badge" style={`--g:${groupOf(t.group).color}`}><Icon name={t.icon} /></span>
           <a class="stretch" href={toolPage(t)}><h3>{t.name}</h3></a>
           <p>{t.summary}</p>
           <span class="go"><Icon name="arrow" /></span>

@@ -1,12 +1,15 @@
 ---
 // Biểu tượng nét mảnh, vẽ inline để không cần tải thêm file hay JavaScript.
-import { PATHS, type IconName } from '../data/icons';
+// PATHS: một đường path; LUCIDE: icon Lucide nhiều phần tử (icon công cụ).
+import { PATHS, LUCIDE, type IconName } from '../data/icons';
 
 interface Props {
   name: IconName;
 }
 
-
 const { name } = Astro.props;
+const lucide = (LUCIDE as Record<string, string>)[name];
 ---
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={PATHS[name]} /></svg>
+{lucide
+  ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={lucide} />
+  : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={(PATHS as Record<string, string>)[name]} /></svg>}

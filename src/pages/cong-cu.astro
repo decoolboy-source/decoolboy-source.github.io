@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { TOOLS, GROUP_ICON, toolHref, toolImage, toolPage } from '../data/tools';
+import { TOOLS, GROUPS, groupOf, toolHref, toolImage, toolPage } from '../data/tools';
 import { breadcrumb } from '../data/schema';
 
-const groups = [...new Set(TOOLS.map((t) => t.group))];
+const groups = GROUPS.filter((g) => TOOLS.some((t) => t.group === g.id));
 const site = Astro.site!;
 const jsonLd = [
   {
@@ -35,13 +35,13 @@ const jsonLd = [
 
   {groups.map((g) => (
     <section>
-      <div class="section-head"><h2>{g}</h2></div>
+      <div class="section-head"><h2><span class="group-dot" style={`--g:${g.color}`}></span>{g.label}</h2></div>
       <div class="grid reveal">
-        {TOOLS.filter((t) => t.group === g).map((t) => (
+        {TOOLS.filter((t) => t.group === g.id).map((t) => (
           <article class="card tool-card">
             <img class="thumb" src={toolImage(t)} width="1280" height="800" alt="" loading="lazy" decoding="async" />
             <div class="tool-card-body">
-              <span class="icon-badge"><Icon name={GROUP_ICON[t.group]} /></span>
+              <span class="icon-badge app-badge" style={`--g:${groupOf(t.group).color}`}><Icon name={t.icon} /></span>
               <a class="stretch" href={toolPage(t)}><h3>{t.name}</h3></a>
               <p>{t.summary}</p>
               <p class="meta tool-links">
