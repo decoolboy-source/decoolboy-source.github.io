@@ -340,3 +340,7 @@ dl.facts dt:last-of-type, dl.facts dd:last-of-type { border-bottom: 0; }
 #tab-loai-hinh:checked ~ #panel-loai-hinh, #tab-2026:checked ~ #panel-2026 { display: block; }
 #tab-loai-hinh:checked ~ .tab-list label[for="tab-loai-hinh"], #tab-2026:checked ~ .tab-list label[for="tab-2026"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 #tab-loai-hinh:focus-visible ~ .tab-list label[for="tab-loai-hinh"], #tab-2026:focus-visible ~ .tab-list label[for="tab-2026"] { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+.card.has-thumb { overflow: hidden; }
+.card .thumb { display: block; width: calc(100% + 2.6rem); max-width: none; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: -1.25rem -1.3rem 1rem; border-bottom: 1px solid var(--line); transition: transform .4s var(--ease); }
+.card.has-thumb:hover .thumb { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) { .card.has-thumb:hover .thumb { transform: none; } }

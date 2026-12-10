@@ -42,8 +42,10 @@ const projects = (await getCollection('du-an')).sort((a, b) => a.data.thuTu - b.
       <h2 class="sr-only" id="h-2026">Dự án 2026</h2>
       <div class="grid">
         {DU_AN_2026.map((p) => (
-          <article class="card">
-            <span class="icon-badge"><Icon name={p.icon} /></span>
+          <article class={p.anh ? 'card has-thumb' : 'card'}>
+            {p.anh
+              ? <img class="thumb" src={p.anh} alt={`Ảnh chụp ${p.title.toLowerCase()}`} width="960" height="541" loading="lazy" decoding="async" />
+              : <span class="icon-badge"><Icon name={p.icon} /></span>}
             <a class="stretch" href={p.href}><h3>{p.title}</h3></a>
             <p>{p.description}</p>
             <p class="meta">{p.meta.map((m) => <span>{m}</span>)}</p>
