@@ -3,6 +3,7 @@ title: Hệ số trao đổi nhiệt bề mặt khi tính chống đọng sươn
 description: Chọn hệ số bề mặt ngoài quá lớn làm lớp cách nhiệt tính ra mỏng hơn cần thiết. Ví dụ ống DN50 ở −10 °C chênh từ 9 mm lên khoảng 20 mm.
 loai: ky-thuat
 ngayDang: 2026-11-27
+ngayCapNhat: 2026-12-10
 canCu:
   - "ISO 12241:2022 – Thermal insulation for building equipment and industrial installations – Calculation rules"
   - "BS 5422:2023 – Method for specifying thermal insulating materials for pipes, tanks, vessels, ductwork and equipment"
@@ -19,7 +20,7 @@ ISO 12241 và BS 5422 đều tính hệ số bề mặt theo vận tốc gió v�
 
 ## Ví dụ
 
-Ống thép đường kính ngoài 60 mm (DN50), môi chất −10 °C, không khí 32 °C, độ ẩm 80 %, cách nhiệt PU có hệ số dẫn nhiệt 0,024 W/mK:
+Ống thép đường kính ngoài 60 mm (DN50), môi chất −10 °C, không khí 32 °C, độ ẩm 80 %, cách nhiệt PU có hệ số dẫn nhiệt 0,024 W/(m·K):
 
 | h₀ dùng để tính | Độ dày tối thiểu |
 |---|---|
@@ -29,6 +30,6 @@ ISO 12241 và BS 5422 đều tính hệ số bề mặt theo vận tốc gió v�
 
 Chênh lệch tới ba lần chỉ vì chọn hệ số bề mặt.
 
-## Trong AppThermoEngine
+## Trong ứng dụng Tra cứu tính chất nhiệt động
 
-Mặc định h₀ = 9 W/m²K, có nút chọn nhanh theo loại vỏ bọc. Nếu nhập h₀ lớn hơn 12, kết quả hiện cảnh báo lớp cách nhiệt có thể **mỏng hơn thực tế**. Độ dày tính ra là mức tối thiểu chống đọng sương. Thực tế nên chọn lên cỡ thương mại kế tiếp và kiểm thêm tổn thất nhiệt nếu dự án có yêu cầu tiết kiệm năng lượng.
+Trong [Tra cứu tính chất nhiệt động](/cong-cu/tra-cuu-nhiet-dong/), mặc định h₀ = 9 W/m²K, có nút chọn nhanh theo loại vỏ bọc. Nếu nhập h₀ lớn hơn 12, kết quả hiện cảnh báo lớp cách nhiệt có thể **mỏng hơn thực tế**. Độ dày tính ra là mức tối thiểu chống đọng sương. Thực tế nên chọn lên cỡ thương mại kế tiếp và kiểm thêm tổn thất nhiệt nếu dự án có yêu cầu tiết kiệm năng lượng.

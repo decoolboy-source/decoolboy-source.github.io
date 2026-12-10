@@ -3,6 +3,7 @@ title: Tính sụt áp phải lấy điện trở dây ở nhiệt độ làm vi
 description: Điện trở dây đồng ở 90 °C cao hơn ở 20 °C khoảng 27 %. Bỏ qua điều này làm sụt áp tính ra thấp hơn thực tế và chọn dây sát giới hạn.
 loai: ky-thuat
 ngayDang: 2026-11-27
+ngayCapNhat: 2026-12-10
 canCu:
   - "IEC 60364-5-52:2009+A1:2011, Phụ lục G – Voltage drop in consumers' installations (TCVN 7447-5-52:2010 tương đương)"
   - "IEC 60228:2023 – Conductors of insulated cables (điện trở ở 20 °C)"
@@ -31,6 +32,6 @@ Cũng theo Phụ lục G, với lưới hạ áp công cộng:
 
 Dùng chung 5 % cho cả mạch chiếu sáng là sai giới hạn.
 
-## Trong AppThermoEngine
+## Trong ứng dụng Tra cứu tính chất nhiệt động
 
-Công cụ Sụt áp dây dẫn (nhóm Điện) có thêm hai lựa chọn: loại cách điện (PVC/XLPE) để lấy điện trở ở nhiệt độ làm việc, và loại tải (chiếu sáng/động lực) để so với đúng giới hạn. Cột "điện trở suất ở 20 °C" trong Cài đặt vẫn giữ nguyên, ứng dụng tự quy đổi.
+Công cụ Sụt áp dây dẫn (nhóm Điện) của [Tra cứu tính chất nhiệt động](/cong-cu/tra-cuu-nhiet-dong/) có thêm hai lựa chọn: loại cách điện (PVC/XLPE) để lấy điện trở ở nhiệt độ làm việc, và loại tải (chiếu sáng/động lực) để so với đúng giới hạn. Cột "điện trở suất ở 20 °C" trong Cài đặt vẫn giữ nguyên, ứng dụng tự quy đổi.

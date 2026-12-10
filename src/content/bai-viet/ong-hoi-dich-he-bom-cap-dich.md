@@ -3,6 +3,7 @@ title: Ống hồi dịch hệ bơm cấp dịch phải tính theo dòng hai pha
 description: Tính ống hồi ướt bằng khối lượng riêng của lỏng cho ra cỡ ống nhỏ gấp nhiều lần thực tế. Ví dụ hệ NH3 200 kW cho thấy chênh từ DN15 lên DN100.
 loai: ky-thuat
 ngayDang: 2026-11-27
+ngayCapNhat: 2026-12-10
 canCu:
   - "ASHRAE Handbook – Refrigeration (2022), chương 4: Liquid Overfeed Systems"
   - "ASHRAE Handbook – Refrigeration (2022), chương 2: Ammonia Refrigeration Systems (đường ống)"
@@ -24,7 +25,9 @@ Ví dụ hệ NH3, tải 200 kW, bay hơi −10 °C, bội số tuần hoàn n =
 
 DN15 cho đường hồi 200 kW là không thể vận hành được.
 
-## Cách tính trong AppThermoEngine
+## Cách tính trong ứng dụng Tra cứu tính chất nhiệt động
+
+Công cụ Đường ống môi chất của [Tra cứu tính chất nhiệt động](/cong-cu/tra-cuu-nhiet-dong/) tính như sau:
 
 - **Độ khô dòng hồi** lấy bằng 1/n: ở đầu ra dàn, phần đã bay hơi bằng một phần n lượng bơm vào.
 - **Mô hình đồng nhất** cho khối lượng riêng và độ nhớt của hỗn hợp hai pha, rồi tính tổn thất theo Darcy–Weisbach.

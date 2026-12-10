@@ -3,15 +3,16 @@ title: Tra lượng dầu nạp máy nén MYCOM ngay khi chọn máy
 description: Ứng dụng Chọn máy nén MYCOM có thêm màn hình Dầu nạp và ô dầu nạp trong kết quả chọn máy, dùng cho bước lập danh mục vật tư chạy thử.
 loai: gioi-thieu
 ngayDang: 2026-11-27
+ngayCapNhat: 2026-12-10
 ---
 
-Khi lập danh mục vật tư cho chạy thử, câu hỏi hay gặp là "mỗi máy nén cần bao nhiêu lít dầu". Trước đây số liệu này nằm ở một công cụ riêng trong AppThermoEngine, tách khỏi bước chọn máy. Nay nó được đưa vào ứng dụng [Chọn máy nén MYCOM](/MYCOMselect/).
+Khi lập danh mục vật tư cho chạy thử, câu hỏi hay gặp là "mỗi máy nén cần bao nhiêu lít dầu". Trước đây số liệu này nằm ở một công cụ riêng trong ứng dụng Tra cứu tính chất nhiệt động (tên cũ AppThermoEngine), tách khỏi bước chọn máy. Nay nó được đưa vào ứng dụng [Chọn máy nén MYCOM](/cong-cu/chon-may-nen-mycom/).
 
 ## Có gì mới
 
-- **Ô Dầu nạp trong kết quả chọn máy.** Chọn xong model, ứng dụng hiện luôn lượng dầu cho một bộ máy ở hai cấu hình: có và không có bộ tiết kiệm (economizer). Nếu nhập số lượng máy, ô này cộng sẵn tổng cho cả cụm.
+- **Ô Dầu nạp trong kết quả chọn máy.** Chọn xong model, ứng dụng hiện luôn lượng dầu cho một bộ máy ở hai cấu hình: có và không có economizer (bộ tiết kiệm). Nếu nhập số lượng máy, ô này cộng sẵn tổng cho cả cụm.
 - **Màn hình Dầu nạp riêng.** Chọn model, cấu hình, số máy và phần dự phòng hao hụt, ứng dụng cho ra tổng số lít cần đặt mua. Kèm bảng đủ 24 model theo catalogue.
-- **Mở thẳng từ AppThermoEngine** qua mục "Dầu nạp máy nén MYCOM" trong nhóm Lạnh công nghiệp.
+- **Mở thẳng từ ứng dụng Tra cứu tính chất nhiệt động** qua mục "Dầu nạp máy nén MYCOM" trong nhóm Lạnh công nghiệp.
 
 ## Mã đặt hàng và mã chọn máy
 

@@ -3,6 +3,7 @@ title: Ống môi chất lạnh chọn theo tổn thất, không chọn theo v�
 description: Ống nước chọn theo khoảng vận tốc là đủ, ống môi chất lạnh thì không. Tiêu chí đúng là tổn thất quy ra độ giảm nhiệt độ bão hòa.
 loai: ky-thuat
 ngayDang: 2026-11-27
+ngayCapNhat: 2026-12-10
 canCu:
   - "ASHRAE Handbook – Refrigeration (2022), chương 1: Halocarbon Refrigeration Systems (mục Refrigerant Line Sizing)"
   - "ASHRAE Handbook – Refrigeration (2022), chương 2: Ammonia Refrigeration Systems (mục Piping)"
@@ -24,7 +25,9 @@ Vì vậy ASHRAE chọn ống môi chất theo **tổn thất quy ra độ giả
 - **Ống lỏng:** tránh tổn thất làm lỏng hóa hơi trước van tiết lưu (flash gas), nhất là khi ống đi lên cao.
 - **Ống hồi ướt hệ bơm:** dòng hai pha, xem thêm bài [Ống hồi dịch hệ bơm cấp dịch](/bai-viet/ong-hoi-dich-he-bom-cap-dich/).
 
-## Trong AppThermoEngine
+## Trong ứng dụng Tra cứu tính chất nhiệt động
+
+Hai công cụ trong [Tra cứu tính chất nhiệt động](/cong-cu/tra-cuu-nhiet-dong/) tách bạch theo đúng tiêu chí:
 
 - **Cỡ ống nước, gió, khí** (nhóm HVAC & Nước) không còn các loại ống môi chất. Dự án cũ đang chọn các loại này tự chuyển về nước/glycol.
 - **Đường ống môi chất** (nhóm Lạnh công nghiệp) tính tổn thất theo Darcy–Weisbach với hệ số ma sát Colebrook (xấp xỉ Swamee–Jain), quy ra độ giảm nhiệt độ bão hòa và kiểm thêm vận tốc.

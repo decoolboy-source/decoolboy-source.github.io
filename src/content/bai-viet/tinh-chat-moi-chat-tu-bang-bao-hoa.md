@@ -1,8 +1,9 @@
 ---
 title: Vì sao tra tính chất môi chất phải dùng bảng bão hòa
-description: Công thức gần đúng cho áp suất, khối lượng riêng và ẩn nhiệt có thể sai vài chục phần trăm. AppThermoEngine chuyển sang bảng bão hòa sinh từ CoolProp.
+description: Công thức gần đúng cho áp suất, khối lượng riêng và ẩn nhiệt có thể sai vài chục phần trăm. Ứng dụng Tra cứu tính chất nhiệt động chuyển sang bảng bão hòa sinh từ CoolProp.
 loai: ky-thuat
 ngayDang: 2026-11-27
+ngayCapNhat: 2026-12-10
 canCu:
   - "ASHRAE Handbook – Fundamentals (2021), chương 30: Thermophysical Properties of Refrigerants"
   - "Bell I.H., Wronski J., Quoilin S., Lemort V. (2014). Pure and Pseudo-pure Fluid Thermophysical Property Evaluation and the Open-Source Thermophysical Property Library CoolProp. Ind. Eng. Chem. Res. 53(6), 2498–2508"
@@ -22,9 +23,11 @@ Ví dụ CO2 ở −30 °C:
 
 Sai gần một nửa. Dùng số 163 để tính lưu lượng thì lưu lượng môi chất gấp gần đôi thực tế, kéo theo cỡ ống và bình chứa lớn quá mức.
 
-## Cách làm hiện nay trong AppThermoEngine
+## Cách làm hiện nay trong ứng dụng Tra cứu tính chất nhiệt động
 
-- **Bảng bão hòa sinh sẵn từ CoolProp** cho 16 môi chất (NH3, CO2, R22, R134a, R32, R404A, R407C, R410A, R449A, R507A…), bước 2 K, nhúng trong ứng dụng nên dùng được khi không có mạng.
+Từ cuối tháng 11/2026, [Tra cứu tính chất nhiệt động](/cong-cu/tra-cuu-nhiet-dong/) làm như sau:
+
+- **Bảng bão hòa sinh sẵn từ CoolProp 6.6** cho 16 môi chất (NH3, CO2, R22, R32, R134a, R404A, R407C, R410A, R449A, R507A, R290, R600a, R1234yf, R1234ze(E), R23, R508B), bước 2 K, nhúng trong ứng dụng nên dùng được khi không có mạng.
 - **Giữa hai dòng bảng:** nội suy tuyến tính cho tính chất, nội suy theo logarit áp suất cho áp suất bão hòa.
 - **Ngoài phạm vi bảng** mới quay về công thức gần đúng, và kết quả hiện cảnh báo rõ.
 
