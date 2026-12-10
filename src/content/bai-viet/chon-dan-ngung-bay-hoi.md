@@ -17,7 +17,7 @@ Theo cân bằng năng lượng, nhiệt dàn ngưng phải thải bằng nhiệ
 
 Q_k = Q₀ + P
 
-- Q₀: tổng công suất lạnh của các máy nén ở điều kiện thiết kế.
+- Q₀: tổng năng suất lạnh của các máy nén ở điều kiện thiết kế.
 - P: công suất trục máy nén (máy hở) hoặc điện năng tiêu thụ (máy kín, bán kín, nơi nhiệt động cơ đi vào môi chất).
 
 Có hai điều chỉnh hay bị bỏ qua:

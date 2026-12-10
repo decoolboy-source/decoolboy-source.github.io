@@ -37,4 +37,4 @@ en:
 
 Nhóm dự án lớn nhất: nhà máy chế biến cá và tôm xuất khẩu. Phạm vi thường gồm hệ thống lạnh trung tâm, dây chuyền cấp đông, mạ băng – tái đông và kho lạnh thành phẩm.
 
-Thông số chi tiết từng công trình (công suất lạnh, môi chất, sản lượng tấn/mẻ) đang được tổng hợp và sẽ đăng ở dạng làm tròn, không định danh công trình.
+Thông số chi tiết từng công trình (năng suất lạnh, môi chất, sản lượng tấn/mẻ) đang được tổng hợp và sẽ đăng ở dạng làm tròn, không định danh công trình.

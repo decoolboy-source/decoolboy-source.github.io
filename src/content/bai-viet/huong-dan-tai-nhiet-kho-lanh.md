@@ -6,7 +6,7 @@ congCu: tai-nhiet-kho-lanh
 ngayDang: 2026-12-10
 ---
 
-[Tải lạnh kho lạnh](/CSHLCaculator/) tính công suất lạnh yêu cầu của từng kho hoặc phòng lạnh theo từng thành phần tải: truyền nhiệt qua vỏ kho, sản phẩm, xâm nhập khí qua cửa, tải nội bộ (người, đèn, xe nâng), quạt dàn lạnh và xả băng. Ý nghĩa của từng thành phần xem bài [Tải lạnh kho lạnh gồm những thành phần nào](/bai-viet/thanh-phan-tai-lanh-kho-lanh/).
+[Tải lạnh kho lạnh](/CSHLCaculator/) tính năng suất lạnh yêu cầu của từng kho hoặc phòng lạnh theo từng thành phần tải: truyền nhiệt qua vỏ kho, sản phẩm, xâm nhập khí qua cửa, tải nội bộ (người, đèn, xe nâng), quạt dàn lạnh và xả băng. Ý nghĩa của từng thành phần xem bài [Tải lạnh kho lạnh gồm những thành phần nào](/bai-viet/thanh-phan-tai-lanh-kho-lanh/).
 
 ## Bố cục ứng dụng
 

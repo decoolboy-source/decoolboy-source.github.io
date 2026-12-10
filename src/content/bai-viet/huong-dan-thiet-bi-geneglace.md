@@ -11,9 +11,9 @@ ngayDang: 2026-12-10
 ## Hai cách tra
 
 1. **Xem kích thước, kết nối:** chọn dòng máy và biến thể (ABF/SBF, có hoặc không dùng NH₃) để xem kích thước, cỡ đầu nối và thông tin chứng nhận thiết bị áp lực PED.
-2. **Tra thông số vận hành:** chọn **Môi chất**, **Tần số** điện (50 hoặc 60 Hz) và **Công suất mong muốn (T/24h)** để xem bảng thông số vận hành: công suất lạnh (kW), nhiệt độ bay hơi, khoảng nhiệt độ ngưng tụ cho phép, tốc độ quay trống và độ dày đá ứng với từng mức năng suất.
+2. **Tra thông số vận hành:** chọn **Môi chất**, **Tần số** điện (50 hoặc 60 Hz) và **Công suất mong muốn (T/24h)** để xem bảng thông số vận hành: năng suất lạnh (kW), nhiệt độ bay hơi, khoảng nhiệt độ ngưng tụ cho phép, tốc độ quay trống và độ dày đá ứng với từng mức năng suất.
 
-Công suất lạnh cần cấp cho máy đá là số liệu đầu vào cho bước chọn máy nén, ví dụ bằng các ứng dụng [Chọn máy nén MYCOM](/cong-cu/chon-may-nen-mycom/) hay [GEA](/cong-cu/chon-may-nen-gea/).
+Năng suất lạnh cần cấp cho máy đá là số liệu đầu vào cho bước chọn máy nén, ví dụ bằng các ứng dụng [Chọn máy nén MYCOM](/cong-cu/chon-may-nen-mycom/) hay [GEA](/cong-cu/chon-may-nen-gea/).
 
 ## Lập phiếu yêu cầu báo giá
 

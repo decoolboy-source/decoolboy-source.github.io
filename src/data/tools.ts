@@ -149,7 +149,7 @@ export const TOOLS: Tool[] = [
       'Chiều dày yêu cầu vỏ và đầu, tự chọn tôn thương mại, áp suất cho phép và hệ số sử dụng theo tôn chọn; diễn giải công thức thay số.',
       'Tính đến ăn mòn, dung sai âm của tôn, độ mỏng khi dập đầu và áp thủy tĩnh cột lỏng; kiểm tra thử áp lực thủy lực.',
       'Thể tích theo mức lỏng (kéo thanh trượt trên hình vẽ), tìm mức lỏng theo % thể tích, bảng hiệu chuẩn xuất CSV.',
-      'Khối lượng rỗng, vận hành, đầy nước; số tấm tôn vỏ, phôi đầu bình, diện tích sơn – bảo ôn.',
+      'Khối lượng rỗng, vận hành, đầy nước; số tấm tôn vỏ, phôi đầu bình, diện tích sơn – cách nhiệt.',
       'Báo cáo A4 in hoặc lưu PDF; cảnh báo nhiệt độ thấp, vượt phạm vi công thức, bình thuộc diện kiểm định.',
     ],
     basis: [
@@ -230,7 +230,7 @@ export const TOOLS: Tool[] = [
     summary: 'Chọn máy nén trục vít MYCOM (Mayekawa) theo điều kiện vận hành, tra lượng dầu nạp, lập phiếu yêu cầu báo giá.',
     features: [
       '10 series máy nén trục vít MYCOM một cấp và hai cấp (N160VLD … N250VSD, 2016LSC, 2520LSC), môi chất NH3.',
-      'Lọc theo môi chất → nhiệt độ ngưng tụ → nhiệt độ bay hơi; tra theo model hoặc theo công suất lạnh.',
+      'Lọc theo môi chất → nhiệt độ ngưng tụ → nhiệt độ bay hơi; tra theo model hoặc theo năng suất lạnh.',
       'Lượng dầu nạp mỗi bộ máy (có và không có economizer) ngay trong kết quả; màn hình Dầu nạp với bảng 24 model.',
       'Tab Sổ tay: đọc tên model, giới hạn vận hành, dầu bôi trơn, lịch bảo dưỡng và máy tính mốc bảo trì, checklist chạy thử.',
       'Giỏ chọn thiết bị, thông tin dự án, điều kiện thương mại; xuất phiếu yêu cầu báo giá dạng CSV, PDF, Word.',
@@ -261,7 +261,7 @@ export const TOOLS: Tool[] = [
     summary: 'Chọn máy nén BITZER (HyperPAC) theo điều kiện vận hành, lập phiếu yêu cầu báo giá.',
     features: [
       '87 model HyperPAC (HP402 … HP604), môi chất R134a, R404A.',
-      'Lọc theo môi chất → nhiệt độ ngưng tụ → nhiệt độ bay hơi; tra theo model hoặc theo công suất lạnh.',
+      'Lọc theo môi chất → nhiệt độ ngưng tụ → nhiệt độ bay hơi; tra theo model hoặc theo năng suất lạnh.',
       'Tab Sổ tay: đọc tên model, tùy chọn, bảng thông số điện – dầu – bình chứa, mô-đun bảo vệ IQ CM-RC-02.',
       'Giỏ chọn thiết bị, thông tin dự án, điều kiện thương mại; xuất phiếu yêu cầu báo giá CSV, PDF, Word.',
     ],
@@ -290,7 +290,7 @@ export const TOOLS: Tool[] = [
     summary: 'Chọn máy nén GEA Grasso theo điều kiện vận hành, lập phiếu yêu cầu báo giá.',
     features: [
       '20 model Grasso (dòng M, LT), môi chất R717 (NH3), R744 (CO2).',
-      'Lọc theo môi chất → nhiệt độ ngưng tụ → nhiệt độ bay hơi; tra theo model hoặc theo công suất lạnh.',
+      'Lọc theo môi chất → nhiệt độ ngưng tụ → nhiệt độ bay hơi; tra theo model hoặc theo năng suất lạnh.',
       'Tab Sổ tay: mã model và thể tích quét, giới hạn vận hành, áp suất dầu, checklist khởi động lần đầu, chọn dầu.',
       'Giỏ chọn thiết bị, thông tin dự án, điều kiện thương mại; xuất phiếu yêu cầu báo giá CSV, PDF, Word.',
     ],
@@ -319,7 +319,7 @@ export const TOOLS: Tool[] = [
     summary: 'Chọn máy nén Panasonic (OCU) theo điều kiện vận hành, lập phiếu yêu cầu báo giá.',
     features: [
       '16 model OCU, môi chất R404A, R22.',
-      'Lọc theo môi chất → nhiệt độ ngưng tụ → nhiệt độ bay hơi; tra theo model hoặc theo công suất lạnh.',
+      'Lọc theo môi chất → nhiệt độ ngưng tụ → nhiệt độ bay hơi; tra theo model hoặc theo năng suất lạnh.',
       'Tab Sổ tay: tên model, phạm vi vận hành, đi ống và nạp dầu, mã lỗi bo mạch E00–E07, checklist khi chạy, bảo trì.',
       'Giỏ chọn thiết bị, thông tin dự án, điều kiện thương mại; xuất phiếu yêu cầu báo giá CSV, PDF, Word.',
     ],
@@ -348,7 +348,7 @@ export const TOOLS: Tool[] = [
     summary: 'Chọn máy nén Copeland (ZX) theo điều kiện vận hành, lập phiếu yêu cầu báo giá.',
     features: [
       '37 model ZX / ZXLD, môi chất R404A, R407F, R448A/R449A.',
-      'Lọc theo môi chất → nhiệt độ ngưng tụ → nhiệt độ bay hơi; tra theo model hoặc theo công suất lạnh.',
+      'Lọc theo môi chất → nhiệt độ ngưng tụ → nhiệt độ bay hơi; tra theo model hoặc theo năng suất lạnh.',
       'Tab Sổ tay: mã model và mã điện, bảng công suất ZX, các bản ZX Digital, biến tần, microchannel, checklist khởi động, cách tính quá nhiệt – quá lạnh.',
       'Giỏ chọn thiết bị, thông tin dự án, điều kiện thương mại; xuất phiếu yêu cầu báo giá CSV, PDF, Word.',
     ],
@@ -377,7 +377,7 @@ export const TOOLS: Tool[] = [
     summary: 'Dàn ngưng bay hơi, tháp giải nhiệt khép kín và chiller màng rơi WXR trong một app, chung một phiếu báo giá.',
     features: [
       'Dàn ngưng bay hơi kiểu tấm WXRB và kiểu ống WXRD; tháp giải nhiệt khép kín WXC.',
-      'Chiller màng rơi WXR-FFDX: chọn model theo môi chất (R717/R134a) và công suất lạnh.',
+      'Chiller màng rơi WXR-FFDX: chọn model theo môi chất (R717/R134a) và năng suất lạnh.',
       'Chọn model theo công suất/lưu lượng; dàn ngưng có hiệu chỉnh theo nhiệt độ ngưng tụ và nhiệt độ bầu ướt (nội suy bảng catalogue) nếu catalogue có bảng hiệu chỉnh.',
       'Danh sách báo giá kèm thông tin dự án; xuất CSV, PDF, Word.',
     ],
@@ -671,7 +671,7 @@ export const TOOLS: Tool[] = [
     features: [
       'Tính chất bão hòa của 16 môi chất: NH3, CO2, R22, R32, R134a, R404A, R407C, R410A, R449A, R507A, R290, R600a, R1234yf, R1234ze(E), R23, R508B; nước và các dung dịch tải lạnh.',
       'Môi chất hỗn hợp có trượt nhiệt hiện cả điểm sương và điểm sôi.',
-      'Cách nhiệt và chống đọng sương; độ dày panel kho lạnh; công suất lạnh theo lưu lượng.',
+      'Cách nhiệt và chống đọng sương; độ dày panel kho lạnh; năng suất lạnh theo lưu lượng.',
       'Đường ống môi chất chọn theo tổn thất (kể cả ống hồi ướt hai pha); cỡ ống nước, gió, khí.',
       'Không khí ẩm (psychrometric); đổi đơn vị.',
       'Điện: công suất – dòng điện, máng cáp, sụt áp dây dẫn.',

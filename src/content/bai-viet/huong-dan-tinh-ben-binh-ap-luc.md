@@ -27,7 +27,7 @@ Kết quả cập nhật ngay khi đổi thông số. Trình duyệt tự nhớ 
 | Tổng quan | Hình vẽ bình theo tỷ lệ, kích thước chính và các cảnh báo |
 | Tính bền | Ứng suất cho phép, chiều dày yêu cầu vỏ và đầu, tôn thương mại chọn, áp suất cho phép theo tôn chọn, diễn giải công thức thay số, kiểm tra thử thủy lực |
 | Thể tích & mức lỏng | Kéo thanh trượt trên hình để xem thể tích theo mức lỏng, tìm mức lỏng theo % thể tích, bảng hiệu chuẩn xuất CSV |
-| Khối lượng & vật tư | Khối lượng rỗng, vận hành, đầy nước; số tấm tôn vỏ, phôi đầu bình, diện tích sơn và bảo ôn |
+| Khối lượng & vật tư | Khối lượng rỗng, vận hành, đầy nước; số tấm tôn vỏ, phôi đầu bình, diện tích sơn và cách nhiệt |
 | Báo cáo | Trang A4 để in hoặc lưu PDF |
 
 Trên điện thoại, thanh thẻ kết quả nằm một dòng, vuốt ngang để chuyển thẻ.

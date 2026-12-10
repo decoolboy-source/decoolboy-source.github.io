@@ -14,7 +14,7 @@ canCu:
 
 ## Vì sao không dùng vận tốc
 
-Tổn thất áp suất trên ống hút làm áp suất ở cửa hút máy nén thấp hơn áp suất trong dàn bay hơi. Máy nén phải làm việc ở nhiệt độ bay hơi thấp hơn, công suất lạnh giảm và điện năng tăng. Cùng một mức tổn thất áp suất, ảnh hưởng tới nhiệt độ bão hòa rất khác nhau tùy môi chất và tùy nhiệt độ làm việc.
+Tổn thất áp suất trên ống hút làm áp suất ở cửa hút máy nén thấp hơn áp suất trong dàn bay hơi. Máy nén phải làm việc ở nhiệt độ bay hơi thấp hơn, năng suất lạnh giảm và điện năng tăng. Cùng một mức tổn thất áp suất, ảnh hưởng tới nhiệt độ bão hòa rất khác nhau tùy môi chất và tùy nhiệt độ làm việc.
 
 Vì vậy ASHRAE chọn ống môi chất theo **tổn thất quy ra độ giảm nhiệt độ bão hòa** (K), thường đặt mức cho phép khoảng 1 K cho mỗi đường hút và đường đẩy. Vận tốc chỉ là điều kiện phụ: đủ lớn để kéo dầu về máy ở đoạn ống đứng, không quá lớn để tránh ồn và va đập lỏng.
 

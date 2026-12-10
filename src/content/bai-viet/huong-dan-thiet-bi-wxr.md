@@ -15,7 +15,7 @@ Dữ liệu gồm 4 dòng sản phẩm:
 | WXRB | Dàn ngưng bay hơi kiểu tấm | Nhiệt thải, nhiệt độ ngưng tụ, bầu ướt |
 | WXRD | Dàn ngưng bay hơi kiểu ống (coil) | Nhiệt thải, nhiệt độ ngưng tụ, bầu ướt |
 | WXC | Tháp giải nhiệt khép kín | Lưu lượng nước |
-| WXR-FFDX | Chiller màng rơi | Công suất lạnh theo môi chất R717 hoặc R134a |
+| WXR-FFDX | Chiller màng rơi | Năng suất lạnh theo môi chất R717 hoặc R134a |
 
 ## Bố cục
 
@@ -24,7 +24,7 @@ Hai tab: **Tra cứu** (chọn dòng sản phẩm, nhập điều kiện, xem th
 ## Chọn dàn ngưng bay hơi
 
 1. Ở tab **Tra cứu**, chọn dòng sản phẩm.
-2. Nhập **Tổng nhiệt thải yêu cầu (kW)**, **Nhiệt độ ngưng tụ (°C)** và **Nhiệt độ bầu ướt không khí (°C)** thiết kế. Nhiệt thải là tổng công suất lạnh, công suất máy nén và phần nhiệt dầu thải qua dàn ngưng; tính nhanh bằng máy tính nhiệt thải của [Sổ tay hệ thống lạnh](/cong-cu/so-tay-he-thong-lanh/).
+2. Nhập **Tổng nhiệt thải yêu cầu (kW)**, **Nhiệt độ ngưng tụ (°C)** và **Nhiệt độ bầu ướt không khí (°C)** thiết kế. Nhiệt thải là tổng năng suất lạnh, công suất máy nén và phần nhiệt dầu thải qua dàn ngưng; tính nhanh bằng máy tính nhiệt thải của [Sổ tay hệ thống lạnh](/cong-cu/so-tay-he-thong-lanh/).
 3. Bấm **Tính & chọn model**. Nếu catalogue có bảng hệ số hiệu chỉnh, ứng dụng nội suy **hệ số hiệu chỉnh** theo cặp nhiệt độ ngưng tụ – bầu ướt, quy ra **tải hiệu chỉnh** rồi chọn model có nhiệt thải định mức đủ đáp ứng. Catalogue không có bảng hiệu chỉnh thì ứng dụng ghi rõ và chọn trực tiếp theo nhiệt thải.
 4. Cặp nhiệt độ nằm ngoài bảng hiệu chỉnh thì ứng dụng báo không nội suy được; kiểm tra lại điều kiện đầu vào. Không model đơn nào đủ công suất thì cần ghép nhiều dàn.
 
@@ -36,7 +36,7 @@ Chọn dòng tháp, nhập **Lưu lượng nước yêu cầu (m³/h)**, ứng d
 
 ## Chọn chiller màng rơi
 
-Chọn dòng WXR-FFDX, chọn môi chất (R717 hoặc R134a) và nhập **Công suất lạnh cần (kW)**; ghi thêm nhiệt độ bay hơi, nhiệt độ nước vào – ra của dự án để hãng xác nhận lại. Chiller màng rơi thường dùng làm lạnh nước gần 0 °C cho chế biến thực phẩm.
+Chọn dòng WXR-FFDX, chọn môi chất (R717 hoặc R134a) và nhập **Năng suất lạnh cần (kW)**; ghi thêm nhiệt độ bay hơi, nhiệt độ nước vào – ra của dự án để hãng xác nhận lại. Chiller màng rơi thường dùng làm lạnh nước gần 0 °C cho chế biến thực phẩm.
 
 ## Lập phiếu yêu cầu báo giá
 

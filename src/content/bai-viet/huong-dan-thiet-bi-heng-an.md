@@ -19,7 +19,7 @@ Hai tab: **Tra cứu** (chọn dòng sản phẩm, nhập điều kiện, xem th
 ## Chọn dàn ngưng bay hơi
 
 1. Ở tab **Tra cứu**, chọn dòng sản phẩm.
-2. Nhập **Tổng nhiệt thải yêu cầu (kW)**, **Nhiệt độ ngưng tụ (°C)** và **Nhiệt độ bầu ướt không khí (°C)** thiết kế. Nhiệt thải là tổng công suất lạnh, công suất máy nén và phần nhiệt dầu thải qua dàn ngưng; tính nhanh bằng máy tính nhiệt thải của [Sổ tay hệ thống lạnh](/cong-cu/so-tay-he-thong-lanh/).
+2. Nhập **Tổng nhiệt thải yêu cầu (kW)**, **Nhiệt độ ngưng tụ (°C)** và **Nhiệt độ bầu ướt không khí (°C)** thiết kế. Nhiệt thải là tổng năng suất lạnh, công suất máy nén và phần nhiệt dầu thải qua dàn ngưng; tính nhanh bằng máy tính nhiệt thải của [Sổ tay hệ thống lạnh](/cong-cu/so-tay-he-thong-lanh/).
 3. Bấm **Tính & chọn model**. Nếu catalogue có bảng hệ số hiệu chỉnh, ứng dụng nội suy **hệ số hiệu chỉnh** theo cặp nhiệt độ ngưng tụ – bầu ướt, quy ra **tải hiệu chỉnh** rồi chọn model có nhiệt thải định mức đủ đáp ứng. Catalogue không có bảng hiệu chỉnh thì ứng dụng ghi rõ và chọn trực tiếp theo nhiệt thải.
 4. Cặp nhiệt độ nằm ngoài bảng hiệu chỉnh thì ứng dụng báo không nội suy được; kiểm tra lại điều kiện đầu vào. Không model đơn nào đủ công suất thì cần ghép nhiều dàn.
 

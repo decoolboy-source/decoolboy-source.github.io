@@ -27,7 +27,7 @@ Trong công việc hằng ngày tôi cần tính nhanh ở công trường, tron
 
 ## Chọn máy nén
 
-Năm ứng dụng theo hãng: [MYCOM](/cong-cu/chon-may-nen-mycom/), [BITZER](/cong-cu/chon-may-nen-bitzer/), [GEA](/cong-cu/chon-may-nen-gea/), [Panasonic](/cong-cu/chon-may-nen-panasonic/), [Copeland](/cong-cu/chon-may-nen-copeland/). Cách dùng giống nhau: chọn môi chất, nhiệt độ ngưng tụ, nhiệt độ bay hơi, rồi tra theo model hoặc theo công suất lạnh. Mỗi ứng dụng có thêm tab Sổ tay tóm tắt tài liệu vận hành, bảo dưỡng của hãng; ứng dụng MYCOM có thêm màn hình Dầu nạp.
+Năm ứng dụng theo hãng: [MYCOM](/cong-cu/chon-may-nen-mycom/), [BITZER](/cong-cu/chon-may-nen-bitzer/), [GEA](/cong-cu/chon-may-nen-gea/), [Panasonic](/cong-cu/chon-may-nen-panasonic/), [Copeland](/cong-cu/chon-may-nen-copeland/). Cách dùng giống nhau: chọn môi chất, nhiệt độ ngưng tụ, nhiệt độ bay hơi, rồi tra theo model hoặc theo năng suất lạnh. Mỗi ứng dụng có thêm tab Sổ tay tóm tắt tài liệu vận hành, bảo dưỡng của hãng; ứng dụng MYCOM có thêm màn hình Dầu nạp.
 
 ## Thiết bị giải nhiệt, bay hơi, đá vảy, trao đổi nhiệt
 

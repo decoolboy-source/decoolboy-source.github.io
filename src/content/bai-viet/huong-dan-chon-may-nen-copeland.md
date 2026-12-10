@@ -19,13 +19,13 @@ Tab **Tra cứu** đi theo thứ tự cố định, chọn bước trước mớ
 1. **Môi chất.**
 2. **Nhiệt độ ngưng tụ.**
 3. **Nhiệt độ bay hơi.**
-4. **Cách tra:** theo **Model** (đã biết model, xem thông số ở điều kiện vừa chọn) hoặc theo **Công suất lạnh (kW)** (ứng dụng xếp các model có công suất gần nhất lên đầu để so sánh, bấm vào một model để xem chi tiết).
+4. **Cách tra:** theo **Model** (đã biết model, xem thông số ở điều kiện vừa chọn) hoặc theo **Năng suất lạnh (kW)** (ứng dụng xếp các model có công suất gần nhất lên đầu để so sánh, bấm vào một model để xem chi tiết).
 
 Ứng dụng chỉ tra đúng các mức nhiệt độ có trong catalogue, **không nội suy**. Nếu điều kiện thiết kế nằm giữa hai mức, xem cả hai mức kề nhau, hoặc dùng phần mềm chọn máy của hãng để có số chính xác.
 
 ## Đọc kết quả
 
-Thẻ kết quả cho công suất lạnh, công suất điện, nhiệt thải ra dàn ngưng (nếu catalogue có) và các thông số chính của model ở điều kiện đã chọn. Lưu ý điều kiện quá nhiệt hút và quá lạnh lỏng mà hãng dùng khi lập bảng: catalogue khác điều kiện thì công suất khác.
+Thẻ kết quả cho năng suất lạnh, công suất điện, nhiệt thải ra dàn ngưng (nếu catalogue có) và các thông số chính của model ở điều kiện đã chọn. Lưu ý điều kiện quá nhiệt hút và quá lạnh lỏng mà hãng dùng khi lập bảng: catalogue khác điều kiện thì công suất khác.
 
 ## Lập phiếu yêu cầu báo giá
 

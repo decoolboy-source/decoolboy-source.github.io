@@ -10,7 +10,7 @@ canCu:
   - "ISO 6946:2017 – Building components and building elements – Thermal resistance and thermal transmittance"
 ---
 
-Công suất lạnh của một kho không phải là một con số tra bảng theo m³. Nó là tổng của nhiều dòng nhiệt khác nhau, mỗi dòng có nguồn gốc và cách giảm riêng. Tính tách từng thành phần giúp chọn thiết bị đúng và chỉ ra chỗ nào đáng đầu tư để giảm tiền điện.
+Năng suất lạnh của một kho không phải là một con số tra bảng theo m³. Nó là tổng của nhiều dòng nhiệt khác nhau, mỗi dòng có nguồn gốc và cách giảm riêng. Tính tách từng thành phần giúp chọn thiết bị đúng và chỉ ra chỗ nào đáng đầu tư để giảm tiền điện.
 
 ## Sáu nhóm tải
 
