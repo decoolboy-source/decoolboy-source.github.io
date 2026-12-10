@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { TOOLS } from '../data/tools';
+import { TOOLS, toolHref } from '../data/tools';
 ---
 <!-- Một trang 404 chung cho cả hai ngôn ngữ (GitHub Pages chỉ dùng /404.html). -->
 <Base title="Không tìm thấy trang · Page not found" description="Trang không tồn tại. Page not found.">
@@ -17,6 +17,6 @@ import { TOOLS } from '../data/tools';
   </div>
   <h2>Công cụ · Tools</h2>
   <ul>
-    {TOOLS.map((t) => <li><a href={`/${t.repo}/`}>{t.name}</a> – <code>/{t.repo}/</code></li>)}
+    {TOOLS.map((t) => <li><a href={toolHref(t)}>{t.name}</a> – <code>{toolHref(t)}</code></li>)}
   </ul>
 </Base>

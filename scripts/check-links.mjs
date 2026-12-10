@@ -4,8 +4,10 @@
 // 3. Không có thư mục gốc trùng tên repo công cụ (sẽ che đường dẫn của repo).
 // 4. Không đăng ký service worker, không dùng localStorage/IndexedDB/Cache Storage (mục 3.1).
 // 5. Không có email, số điện thoại dạng văn bản (mục 3.2).
+// 6. Nếu có bản clone repo công cụ cạnh repo website (../<Repo>/, như trên máy làm việc), link vào repo đó
+//    phải trỏ tới file có thật (vd. /Toolkits/ không có index.html). Trên máy build không có các repo này thì bỏ qua.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
-import { join, relative, sep } from 'node:path';
+import { join, relative, sep, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -27,6 +29,17 @@ if (repoPaths.size === 0) {
   process.exit(1);
 }
 const repoLower = new Map([...repoPaths].map((r) => [r.toLowerCase(), r]));
+const siblings = dirname(root.replace(/[\\/]$/, ''));
+let repoChecked = 0;
+function repoTargetMissing(url) {
+  const clean = decodeURI(url.replace(/[?#].*$/, ''));
+  const repo = clean.split('/')[1];
+  const base = join(siblings, repo);
+  if (!existsSync(base)) return false;
+  repoChecked++;
+  const p = join(siblings, clean);
+  return clean.endsWith('/') ? !existsSync(join(p, 'index.html')) : !(existsSync(p) || existsSync(join(p, 'index.html')));
+}
 
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -85,6 +98,7 @@ for (const f of files) {
       const correct = repoLower.get(first.toLowerCase());
       if (first !== correct) errors.push(`${rel(f)}: link ${url} sai chữ hoa/thường, phải là /${correct}/`);
       else if (!url.startsWith(`/${correct}/`)) errors.push(`${rel(f)}: link ${url} thiếu dấu / cuối`);
+      else if (repoTargetMissing(url)) errors.push(`${rel(f)}: link ${url} không có file đích trong repo ${correct} (bản clone cạnh repo website)`);
       continue;
     }
     if (!targetExists(url)) errors.push(`${rel(f)}: link gãy ${url}`);
@@ -96,4 +110,4 @@ if (errors.length) {
   for (const e of errors) console.error('  - ' + e);
   process.exit(1);
 }
-console.log(`✓ check-links: ${files.length} file, ${linkCount} link nội bộ, ${repoPaths.size} repo công cụ – không lỗi.`);
+console.log(`✓ check-links: ${files.length} file, ${linkCount} link nội bộ, ${repoPaths.size} repo công cụ (${repoChecked} link đã dò trong bản clone) – không lỗi.`);
