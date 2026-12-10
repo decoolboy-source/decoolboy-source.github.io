@@ -92,7 +92,7 @@ sitemap.xml, robots.txt, rss.xml
 | SNOWKEYselect | /SNOWKEYselect/ | Thiết bị Snowkey: đá vảy, silo, vận chuyển, cân đá |
 | GENEGLACEselect | /GENEGLACEselect/ | Thiết bị GENEGLACE: máy tạo đá vảy |
 | THERMOWAVEselect | /THERMOWAVEselect/ | Thiết bị Thermowave: trao đổi nhiệt dạng tấm |
-| IrsWorkflows | /IrsWorkflows/ | Thiết kế kho lạnh NH₃ (Hub + 4 trạm) |
+| IrsWorkflows | /IrsWorkflows/ | Thiết kế hệ lạnh trung tâm NH₃ (Hub + 4 trạm) |
 | Toolkits | /Toolkits/ | Tra cứu tính chất nhiệt động (trước là AppThermoEngine) |
 | RefHandbook | /RefHandbook/ | Sổ tay hệ thống lạnh dùng chung (sổ tay riêng từng hãng nằm trong app `<HÃNG>select`) |
 | VESSELcalc | /VESSELcalc/ | Tính bền & thể tích bình áp lực (TCVN 8366 / ASME VIII-1) |

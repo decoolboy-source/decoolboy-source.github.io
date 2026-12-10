@@ -65,10 +65,10 @@ export const TOOLS: Tool[] = [
     repo: 'IrsWorkflows',
     slug: 'thiet-ke-kho-lanh-nh3',
     entry: 'Hub_Shell.html',
-    name: 'Thiết kế kho lạnh NH₃',
+    name: 'Thiết kế hệ lạnh trung tâm NH₃',
     group: 'Tính toán',
     icon: 'workflow',
-    summary: 'Hub kết nối 4 trạm: chu trình lạnh NH₃, chọn cỡ bình NH₃, kiểm bền bình áp lực và khái toán chi phí.',
+    summary: 'Thiết kế hệ lạnh trung tâm NH₃ theo 4 trạm nối liền: chu trình lạnh NH₃, chọn cỡ bình NH₃, kiểm bền bình áp lực và khái toán chi phí.',
     features: [
       'Trạm 1 · Chu trình lạnh NH₃: chu trình lạnh, máy nén, dàn ngưng, thiết bị phụ; quản lý nhiều dự án.',
       'Trạm 2 · Chọn cỡ bình NH₃: kích thước sơ bộ bình chứa, bình trung gian, economizer.',

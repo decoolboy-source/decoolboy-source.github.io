@@ -20,7 +20,7 @@ Trong công việc hằng ngày tôi cần tính nhanh ở công trường, tron
 
 Tính tải nhiệt kho lạnh. Công cụ hỗ trợ ba dạng mặt bằng kho, có sẵn các mẫu loại kho (kho thấp chất tay, kho cao kệ pallet, kho tự động, hành lang lạnh) và cơ sở dữ liệu sản phẩm, vật liệu cách nhiệt, khí hậu các tỉnh thành. Kết quả cập nhật ngay khi đổi thông số, quản lý được nhiều kho trong một dự án và xuất báo cáo PDF, Excel. Giao diện song ngữ Việt – Anh.
 
-### [Suite thiết kế kho lạnh NH3](/IrsWorkflows/)
+### [Suite thiết kế hệ lạnh trung tâm NH3](/IrsWorkflows/)
 
 Bốn công cụ nối với nhau thành một quy trình, dữ liệu từ bước trước tự chuyển sang bước sau:
 
