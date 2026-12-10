@@ -96,6 +96,7 @@ sitemap.xml, robots.txt, rss.xml
 | Toolkits | /Toolkits/ | Tra cứu tính chất nhiệt động (trước là AppThermoEngine) |
 | RefHandbook | /RefHandbook/ | Sổ tay hệ thống lạnh dùng chung (sổ tay riêng từng hãng nằm trong app `<HÃNG>select`) |
 | VESSELcalc | /VESSELcalc/ | Tính bền & thể tích bình áp lực (TCVN 8366 / ASME VIII-1) |
+| HauVanDon3D | /HauVanDon3D/ | Mô hình 3D nhà máy chế biến hàu (dự án 2026, tab "Dự án 2026" ở /du-an/). Ngoại lệ mục 3.2: anh Đệ đồng ý công khai tên, logo CĐT trong repo này |
 
 Cập nhật ngày 2026-11-26: app chọn thiết bị tách theo hãng, mỗi hãng một repo `<HÃNG>select` (một hãng có nhiều loại thiết bị thì gộp chung một app, ví dụ WXRselect). Ba app nhiều hãng cũ MCselect, ECselect, EEselect đã ngừng. Tất cả repo trong bảng đều bật GitHub Pages.
 Đường dẫn phân biệt chữ hoa/thường: link phải ghi đúng tên repo (ví dụ `/CSHLCaculator/`, không phải `/cshlcaculator/`).
