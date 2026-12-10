@@ -1,0 +1,11 @@
+---
+import View from '../../../views/Project.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('du-an');
+  return projects.map((entry) => ({ params: { slug: entry.data.en.slug }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<View lang="en" entry={entry} />

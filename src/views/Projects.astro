@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { getCollection } from 'astro:content';
+import { PROJECT_ICON } from '../data/site';
+import { DU_AN_2026 } from '../data/du-an-2026';
+import { PATH, T, type Lang } from '../data/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+const en = lang === 'en';
+const projects = (await getCollection('du-an')).sort((a, b) => a.data.thuTu - b.data.thuTu);
+---
+<Base
+  lang={lang}
+  alt={PATH.projects[en ? 'vi' : 'en']}
+  title={en ? 'Selected projects' : 'Dự án tiêu biểu'}
+  description={en
+    ? 'Industrial refrigeration, cold storage and freezing projects by type, region and year.'
+    : 'Dự án lạnh công nghiệp, kho lạnh – cấp đông theo loại hình, vùng và năm.'}
+>
+  <header class="page-head">
+    <p class="eyebrow">{en ? 'Projects' : 'Dự án'}</p>
+    <h1>{en ? 'Selected projects' : 'Dự án tiêu biểu'}</h1>
+    <p class="lead">
+      {en
+        ? 'Projects are grouped by type and region, plus current projects by year. Figures are rounded; client names are not published.'
+        : 'Dự án được nhóm theo loại hình và vùng, kèm các dự án đang làm theo năm. Số liệu đã làm tròn.'}
+    </p>
+  </header>
+
+  <!-- Tab bằng radio + CSS, không cần JavaScript (CLAUDE.md mục 2). -->
+  <div class="tabs">
+    <input class="sr-only" type="radio" name="du-an-tab" id="tab-loai-hinh" checked />
+    <input class="sr-only" type="radio" name="du-an-tab" id="tab-2026" />
+    <div class="tab-list">
+      <label for="tab-loai-hinh">{en ? 'By type' : 'Theo loại hình'}</label>
+      <label for="tab-2026">{en ? '2026 projects' : 'Dự án 2026'}</label>
+    </div>
+
+    <section class="tab-panel" id="panel-loai-hinh" aria-labelledby="h-loai-hinh">
+      <h2 class="sr-only" id="h-loai-hinh">{en ? 'Project groups' : 'Các nhóm dự án'}</h2>
+      <div class="grid reveal">
+        {projects.map((p) => {
+          const d = en ? p.data.en : p.data;
+          return (
+            <article class="card">
+              <span class="icon-badge"><Icon name={PROJECT_ICON[p.id] ?? 'snow'} /></span>
+              <a class="stretch" href={en ? `/en/projects/${p.data.en.slug}/` : `/du-an/${p.id}/`}><h3>{d.title}</h3></a>
+              <p>{d.description}</p>
+              <p class="meta"><span>{t.projectsCount(p.data.soDuAn)}</span><span>{p.data.namBatDau}–{p.data.namKetThuc}</span><span>{d.vung.join(', ')}</span></p>
+              <span class="go"><Icon name="arrow" /></span>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-2026" aria-labelledby="h-2026">
+      <h2 class="sr-only" id="h-2026">{en ? '2026 projects' : 'Dự án 2026'}</h2>
+      <div class="grid">
+        {DU_AN_2026.map((p) => {
+          const d = en ? p.en : p;
+          return (
+            <article class={p.anh ? 'card has-thumb' : 'card'}>
+              {p.anh
+                ? <img class="thumb" src={p.anh} alt={en ? `Screenshot: ${d.title}` : `Ảnh chụp ${d.title.toLowerCase()}`} width="960" height="541" loading="lazy" decoding="async" />
+                : <span class="icon-badge"><Icon name={p.icon} /></span>}
+              <a class="stretch" href={p.href}><h3>{d.title}</h3></a>
+              <p>{d.description}</p>
+              <p class="meta">{d.meta.map((m) => <span>{m}</span>)}</p>
+              <span class="go"><Icon name="arrow" /></span>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  </div>
+</Base>

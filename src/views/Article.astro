@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { render } from 'astro:content';
+import { readingMinutes, typeLabel, postPath, altPostPath, type Post } from '../data/posts';
+import { breadcrumb, person } from '../data/schema';
+import { TOOLS, toolHref, toolPage, toolText } from '../data/tools';
+import { PATH, T, type Lang } from '../data/i18n';
+
+interface Props { lang: Lang; entry: Post; all: Post[] }
+const { lang, entry, all } = Astro.props;
+const t = T[lang];
+const en = lang === 'en';
+const { Content, headings } = await render(entry);
+const d = entry.data;
+const fmt = new Intl.DateTimeFormat(t.locale, { dateStyle: 'long', timeZone: 'Asia/Ho_Chi_Minh' });
+const minutes = readingMinutes(entry);
+const toc = headings.filter((h) => h.depth === 2);
+const tool = d.congCu ? TOOLS.find((x) => x.slug === d.congCu) : undefined;
+if (d.congCu && !tool) throw new Error(`Bài ${entry.id}: congCu "${d.congCu}" không có trong src/data/tools.ts`);
+// Bài liên quan: ưu tiên cùng loại, sau đó các bài khác; tối đa 3.
+const related = all
+  .filter((p) => p.id !== entry.id)
+  .sort((a, b) => Number(b.data.loai === d.loai) - Number(a.data.loai === d.loai))
+  .slice(0, 3);
+
+const site = Astro.site!;
+const self = postPath(entry, lang);
+const url = new URL(self, site).href;
+const alt = await altPostPath(entry, lang);
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': d.loai === 'ky-thuat' ? 'TechArticle' : 'Article',
+    headline: d.title,
+    description: d.description,
+    datePublished: d.ngayDang.toISOString(),
+    dateModified: (d.ngayCapNhat ?? d.ngayDang).toISOString(),
+    inLanguage: lang,
+    url,
+    mainEntityOfPage: url,
+    image: new URL('/og.png', site).href,
+    author: person(site, lang),
+    timeRequired: `PT${minutes}M`,
+    ...(d.canCu.length ? { citation: d.canCu } : {}),
+  },
+  breadcrumb(site, [
+    { name: t.nav.home, path: PATH.home[lang] },
+    { name: t.nav.articles, path: PATH.articles[lang] },
+    { name: d.title, path: self },
+  ]),
+];
+---
+<Base lang={lang} alt={alt} title={d.title} description={d.description} article jsonLd={jsonLd}>
+  <p class="breadcrumb"><a href={PATH.articles[lang]}>{t.nav.articles}</a> / {d.title}</p>
+  <article class="prose">
+    <h1>{d.title}</h1>
+    <p class="article-meta">
+      <span class="tag alt">{typeLabel(entry, lang)}</span>
+      <span>{en ? 'Published' : 'Đăng'} <time datetime={d.ngayDang.toISOString()}>{fmt.format(d.ngayDang)}</time></span>
+      {d.ngayCapNhat && <span>{en ? 'Updated' : 'Cập nhật'} <time datetime={d.ngayCapNhat.toISOString()}>{fmt.format(d.ngayCapNhat)}</time></span>}
+      <span>{t.minutes(minutes)}</span>
+    </p>
+    {tool && (
+      <p class="tool-callout">
+        <span>{en ? 'Tool:' : 'Công cụ:'} <strong>{toolText(tool, lang).name}</strong></span>
+        <a class="btn primary" href={toolHref(tool)}>{t.openTool}</a>
+        <a class="btn" href={toolPage(tool, lang)}>{en ? 'Tool page' : 'Trang giới thiệu'}</a>
+      </p>
+    )}
+    {toc.length >= 3 && (
+      <details class="toc" open>
+        <summary>{en ? 'Contents' : 'Nội dung bài'}</summary>
+        <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      </details>
+    )}
+    <Content />
+    {d.canCu.length > 0 && (
+      <aside class="refs">
+        <h2>{en ? 'References' : 'Căn cứ'}</h2>
+        <ul>{d.canCu.map((c) => <li>{c}</li>)}</ul>
+      </aside>
+    )}
+    {d.loai === 'ky-thuat' && (
+      <p class="note">{en ? 'Technical reference only; it does not replace a checked and approved design.' : 'Nội dung mang tính tham khảo kỹ thuật, không thay thế thiết kế có thẩm tra.'}</p>
+    )}
+    {d.loai === 'huong-dan' && (
+      <p class="note">Kết quả của công cụ chỉ để tham khảo sơ bộ, không thay thế thiết kế có thẩm tra. Giao diện công cụ có thể thay đổi theo phiên bản; khi khác với bài, lấy giao diện thực tế làm chuẩn.</p>
+    )}
+  </article>
+
+  {related.length > 0 && (
+    <section class="related">
+      <div class="section-head"><h2>{en ? 'More articles' : 'Bài viết khác'}</h2><a href={PATH.articles[lang]}>{t.allArticles}</a></div>
+      <div class="grid reveal">
+        {related.map((p) => (
+          <article class="card">
+            <span class="tag alt">{typeLabel(p, lang)}</span>
+            <a class="stretch" href={postPath(p, lang)}><h3>{p.data.title}</h3></a>
+            <p>{p.data.description}</p>
+            <p class="meta"><span>{t.minutes(readingMinutes(p))}</span></p>
+            <span class="go"><Icon name="arrow" /></span>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+</Base>

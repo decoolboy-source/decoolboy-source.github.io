@@ -13,6 +13,22 @@ hangMuc:
   - Kho lạnh panel PIR/PU
   - Thông gió, MEP
 thuTu: 2
+en:
+  slug: logistics-cold-stores
+  title: Logistics cold stores
+  description: Transit and storage cold stores for frozen goods in the Mekong Delta and the Central Coast.
+  loaiHinh: Logistics cold store
+  vung:
+    - Mekong Delta
+    - Central Coast
+  hangMuc:
+    - Industrial refrigeration system
+    - PIR/PU panel cold rooms
+    - Ventilation, MEP
+  body: |
+    Cold stores serving the frozen-food supply chain: storage, transit and distribution. The scope covers the refrigeration system, the insulated panel envelope and the related MEP works.
+
+    Detailed figures (volume in m³, storage temperature in °C, refrigeration capacity in kW) are being compiled and will be published in rounded form.
 ---
 
 Kho lạnh phục vụ chuỗi cung ứng hàng đông lạnh: bảo quản, trung chuyển và phân phối. Phạm vi gồm hệ thống lạnh, vỏ kho panel cách nhiệt và các hạng mục MEP liên quan.

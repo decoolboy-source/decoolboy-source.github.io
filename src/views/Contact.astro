@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { PATH, type Lang } from '../data/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+---
+<Base
+  lang={lang}
+  alt={PATH.contact[en ? 'vi' : 'en']}
+  title={en ? 'Contact' : 'Liên hệ'}
+  description={en ? 'Contact Dương Quốc Đệ through the digital business card.' : 'Thông tin liên hệ Dương Quốc Đệ qua namecard điện tử.'}
+>
+  <header class="page-head">
+    <p class="eyebrow">{en ? 'Contact' : 'Liên hệ'}</p>
+    <h1>{en ? 'Contact' : 'Liên hệ'}</h1>
+    <p class="lead">
+      {en
+        ? 'Contact details (phone, Zalo, email, office address) are on the digital business card, where you can also save the contact or scan the QR code.'
+        : 'Thông tin liên hệ (điện thoại, Zalo, email, địa chỉ văn phòng) nằm trên namecard điện tử. Từ namecard có thể lưu danh bạ hoặc quét mã QR.'}
+    </p>
+  </header>
+  <div class="prose">
+    <div class="actions" style="margin-top:0">
+      <a class="btn primary" href="/namecard/">{en ? 'Open the digital business card' : 'Mở namecard điện tử'}</a>
+    </div>
+  </div>
+</Base>

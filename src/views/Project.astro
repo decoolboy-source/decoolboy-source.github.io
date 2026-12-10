@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { render, type CollectionEntry } from 'astro:content';
+import { breadcrumb } from '../data/schema';
+import { PATH, T, type Lang } from '../data/i18n';
+
+interface Props { lang: Lang; entry: CollectionEntry<'du-an'> }
+const { lang, entry } = Astro.props;
+const en = lang === 'en';
+const t = T[lang];
+const { Content } = await render(entry);
+const v = entry.data;
+const d = en ? v.en : v;
+const viPath = `/du-an/${entry.id}/`;
+const enPath = `/en/projects/${v.en.slug}/`;
+const self = en ? enPath : viPath;
+const ld = breadcrumb(Astro.site!, [
+  { name: t.nav.home, path: PATH.home[lang] },
+  { name: t.nav.projects, path: PATH.projects[lang] },
+  { name: d.title, path: self },
+]);
+// Đoạn văn tiếng Anh lưu trong frontmatter (en.body), tách đoạn theo dòng trống.
+const enParas = v.en.body.trim().split(/\n\s*\n/);
+---
+<Base lang={lang} alt={en ? viPath : enPath} title={d.title} description={d.description} jsonLd={ld}>
+  <p class="breadcrumb"><a href={PATH.projects[lang]}>{t.nav.projects}</a> / {d.title}</p>
+  <div class="prose">
+    <h1>{d.title}</h1>
+    <dl class="facts">
+      <dt>{en ? 'Type' : 'Loại hình'}</dt><dd>{d.loaiHinh}</dd>
+      <dt>{en ? 'Region' : 'Vùng'}</dt><dd>{d.vung.join(', ')}</dd>
+      <dt>{en ? 'Period' : 'Giai đoạn'}</dt><dd>{v.namBatDau}–{v.namKetThuc}</dd>
+      <dt>{en ? 'Number of projects' : 'Số dự án'}</dt><dd>{v.soDuAn}</dd>
+      {v.moiChat.length > 0 && <><dt>{en ? 'Refrigerants' : 'Môi chất'}</dt><dd>{v.moiChat.join(', ')}</dd></>}
+      {d.vaiTro && <><dt>{en ? 'Role' : 'Vai trò'}</dt><dd>{d.vaiTro}</dd></>}
+    </dl>
+    {d.hangMuc.length > 0 && (
+      <p>{d.hangMuc.map((h) => <span class="tag">{h}</span>)}</p>
+    )}
+    {en ? enParas.map((para) => <p>{para}</p>) : <Content />}
+    <div class="actions">
+      <a class="btn" href={PATH.projects[lang]}>{en ? 'Other project groups' : 'Các nhóm dự án khác'}</a>
+    </div>
+  </div>
+</Base>

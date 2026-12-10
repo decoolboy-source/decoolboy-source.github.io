@@ -1,0 +1,11 @@
+---
+import View from '../../../views/Article.astro';
+import { publishedPosts, type Post } from '../../../data/posts';
+
+export async function getStaticPaths() {
+  const posts = await publishedPosts('en');
+  return posts.map((entry) => ({ params: { slug: entry.id }, props: { entry, all: posts } }));
+}
+const { entry, all } = Astro.props as { entry: Post; all: Post[] };
+---
+<View lang="en" entry={entry} all={all} />

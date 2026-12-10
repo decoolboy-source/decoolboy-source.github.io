@@ -9,7 +9,12 @@ Chủ sở hữu: Dương Quốc Đệ — kỹ sư lạnh công nghiệp, kho l
 1. Hồ sơ chuyên gia, tạo uy tín với chủ đầu tư và đối tác.
 2. Giới thiệu và dẫn link tới các công cụ PWA tự phát triển (mỗi công cụ là một repo riêng).
 
-Ngôn ngữ: chỉ tiếng Việt (`<html lang="vi">`). Cấu trúc thư mục vẫn để chỗ cho `/en/` sau này, nhưng chưa làm.
+Ngôn ngữ: tiếng Việt ở gốc (mọi đường dẫn tiếng Việt giữ nguyên), tiếng Anh dưới `/en/` (từ 10/12/2026).
+- Nội dung trang nằm ở `src/views/*.astro`, nhận `lang`; `src/pages/*` (tiếng Việt) và `src/pages/en/*` chỉ gọi view.
+- Chữ giao diện và đường dẫn hai ngôn ngữ ở `src/data/i18n.ts`. Base.astro nhận `lang` và `alt` (trang tương ứng ở ngôn ngữ kia) để vẽ nút VI ⇄ EN và thẻ `hreflang`.
+- Công cụ: trường `slugEn` và `en` trong `src/data/tools.ts`; dự án: khối `en` trong frontmatter `src/content/du-an/*.md`.
+- Bài tiếng Anh ở `src/content/articles-en/`, trường `vi` là slug bài tiếng Việt tương ứng. Bài chưa có bản dịch thì nút chuyển ngôn ngữ dẫn về danh sách bài.
+- Thêm trang mới phải thêm cả hai ngôn ngữ (hoặc ghi rõ trang chỉ có một ngôn ngữ).
 
 ## 2. Công nghệ
 
@@ -39,7 +44,8 @@ Namecard và các PWA nằm ở repo riêng, chạy chung origin `decoolboy-sour
 - Repo công khai: không commit bản vẽ, BOQ, báo giá, file Excel nội bộ, ảnh chụp tài liệu NASA, kể cả tạm thời.
 
 ### 3.3 Kỹ thuật – nội dung
-- Hệ số, công thức kỹ thuật trong bài viết phải ghi căn cứ (TCVN/QCVN/ASHRAE/ASME). Không tự đặt hệ số. Bài `loai: ky-thuat` bắt buộc có `canCu` (build báo lỗi nếu thiếu); bài `loai: gioi-thieu` không được chứa hệ số, công thức.
+- Hệ số, công thức kỹ thuật trong bài viết phải ghi căn cứ (TCVN/QCVN/ASHRAE/ASME). Không tự đặt hệ số. Bài `loai: ky-thuat` bắt buộc có `canCu` (build báo lỗi nếu thiếu); bài `loai: gioi-thieu` và `loai: huong-dan` không được chứa hệ số, công thức.
+- Bài `loai: huong-dan` là hướng dẫn dùng một công cụ, bắt buộc có `congCu: <slug công cụ>`; trang công cụ tự hiện nút "Hướng dẫn sử dụng". Khi app đổi giao diện (tên tab, vị trí nút), sửa bài hướng dẫn tương ứng.
 - Trang công cụ có miễn trừ: kết quả chỉ để tham khảo sơ bộ, không thay thế thiết kế có thẩm tra.
 - Slug URL không dấu, chữ thường, nối bằng gạch ngang. Tiêu đề và mô tả tiếng Việt có dấu.
 
@@ -67,8 +73,12 @@ Namecard và các PWA nằm ở repo riêng, chạy chung origin `decoolboy-sour
 /bai-viet/        Bài viết kỹ thuật -> /bai-viet/<slug>/
 /lien-he/         Liên hệ (dẫn sang /namecard/)
 /chinh-sach/      Miễn trừ trách nhiệm & quyền riêng tư
-/404              Trang lỗi
+/404              Trang lỗi (chung hai ngôn ngữ)
 sitemap.xml, robots.txt, rss.xml
+
+/en/              Home          /en/about/     About        /en/expertise/  Expertise
+/en/projects/     -> /en/projects/<en.slug>/   /en/tools/ -> /en/tools/<slugEn>/
+/en/articles/     -> /en/articles/<slug>/      /en/contact/   /en/policy/    /en/rss.xml
 ```
 
 ## 6. Repo đã có trên cùng origin (không được trùng tên)

@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { TOOLS, groupLabel, groupOf, toolHref, toolImage, toolPage, toolText, type Tool } from '../data/tools';
+import { breadcrumb, person } from '../data/schema';
+import { publishedPosts, postPath } from '../data/posts';
+import { PATH, T, type Lang } from '../data/i18n';
+
+interface Props { lang: Lang; tool: Tool }
+const { lang, tool } = Astro.props;
+const t = T[lang];
+const en = lang === 'en';
+const x = toolText(tool, lang);
+const others = TOOLS.filter((o) => o.slug !== tool.slug && o.group === tool.group)
+  .concat(TOOLS.filter((o) => o.slug !== tool.slug && o.group !== tool.group))
+  .slice(0, 3);
+// Bài hướng dẫn sử dụng (tiếng Việt) gắn với công cụ qua trường congCu.
+const guide = (await publishedPosts('vi')).find((p) => p.data.loai === 'huong-dan' && p.data.congCu === tool.slug);
+const site = Astro.site!;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: x.name,
+    description: x.summary,
+    url: new URL(toolHref(tool), site).href,
+    image: new URL(toolImage(tool), site).href,
+    applicationCategory: 'EngineeringApplication',
+    operatingSystem: 'Web (PWA)',
+    inLanguage: lang,
+    isAccessibleForFree: true,
+    author: person(site, lang),
+  },
+  breadcrumb(site, [
+    { name: t.nav.home, path: PATH.home[lang] },
+    { name: t.nav.tools, path: PATH.tools[lang] },
+    { name: x.name, path: toolPage(tool, lang) },
+  ]),
+];
+---
+<Base lang={lang} alt={toolPage(tool, en ? 'vi' : 'en')} title={x.name} description={x.summary} image={toolImage(tool)} jsonLd={jsonLd}>
+  <p class="breadcrumb"><a href={PATH.tools[lang]}>{t.nav.tools}</a> / {x.name}</p>
+  <header class="page-head tool-head">
+    <span class="icon-badge app-badge" style={`--g:${groupOf(tool.group).color}`}><Icon name={tool.icon} /></span>
+    <div>
+      <p class="eyebrow">{groupLabel(tool.group, lang)}</p>
+      <h1>{x.name}</h1>
+      <p class="lead">{x.summary}</p>
+      <div class="actions">
+        <a class="btn primary" href={toolHref(tool)}>{t.openTool}</a>
+        {guide && <a class="btn" href={postPath(guide, 'vi')} hreflang="vi">{en ? 'User guide (Vietnamese)' : 'Hướng dẫn sử dụng'}</a>}
+        <a class="btn" href={PATH.tools[lang]}>{en ? 'Other tools' : 'Các công cụ khác'}</a>
+      </div>
+    </div>
+  </header>
+
+  <figure class="shot">
+    <img src={toolImage(tool)} width="1280" height="800" alt={en ? `${x.name} interface` : `Giao diện ${x.name}`} loading="eager" decoding="async" />
+    <figcaption>{en ? `${x.name} interface (desktop screenshot, Vietnamese).` : `Giao diện ${x.name} (ảnh chụp trên máy tính).`}</figcaption>
+  </figure>
+
+  <div class="tool-cols">
+    <section class="prose">
+      <h2>{en ? 'What the tool does' : 'Công cụ làm được gì'}</h2>
+      <ul>{x.features.map((f) => <li>{f}</li>)}</ul>
+
+      {en ? (
+        <>
+          <h2>Install on a phone, use offline</h2>
+          <ol>
+            <li>Open the <a href={toolHref(tool)}>tool</a> in Chrome (Android) or Safari (iPhone).</li>
+            <li>Choose <strong>Add to Home Screen</strong> or <strong>Install app</strong> from the browser menu.</li>
+            <li>Launch it from the new icon. After the first visit the tool works without a network connection.</li>
+          </ol>
+          <h2>Your data</h2>
+          <p>
+            Project data stays in the browser on the device you use and is not sent to any server.
+            To move to another device or keep a backup, use the export/import function: {x.dataIO}
+          </p>
+        </>
+      ) : (
+        <>
+          <h2>Cài lên điện thoại, dùng không cần mạng</h2>
+          <ol>
+            <li>Mở <a href={toolHref(tool)}>công cụ</a> bằng Chrome (Android) hoặc Safari (iPhone).</li>
+            <li>Chọn <strong>Thêm vào màn hình chính</strong> hoặc <strong>Cài đặt ứng dụng</strong> trong trình đơn của trình duyệt.</li>
+            <li>Mở từ biểu tượng vừa tạo. Sau lần mở đầu tiên, công cụ chạy được khi không có mạng.</li>
+          </ol>
+          <h2>Dữ liệu của anh/chị</h2>
+          <p>
+            Dữ liệu dự án chỉ lưu trong trình duyệt trên thiết bị đang dùng, không gửi về máy chủ nào.
+            Để chuyển máy hoặc sao lưu, dùng chức năng Xuất/Nhập dữ liệu: {x.dataIO}
+          </p>
+          {guide && <p>Các bước dùng chi tiết xem bài <a href={postPath(guide, 'vi')}>{guide.data.title}</a>.</p>}
+        </>
+      )}
+    </section>
+
+    <aside class="refs tool-refs">
+      <h2>{en ? 'Basis and data sources' : 'Căn cứ và nguồn dữ liệu'}</h2>
+      <ul>{x.basis.map((b) => <li>{b}</li>)}</ul>
+      {x.note && <p class="tool-note"><strong>{en ? 'Note:' : 'Lưu ý:'}</strong> {x.note}</p>}
+      {en ? (
+        <p class="tool-note">
+          Results are for preliminary reference only and <strong>do not replace a checked and approved design</strong>.
+          See the <a href={PATH.policy.en}>disclaimer</a>.
+        </p>
+      ) : (
+        <p class="tool-note">
+          Kết quả chỉ để tham khảo sơ bộ, <strong>không thay thế thiết kế có thẩm tra</strong>.
+          Xem <a href={PATH.policy.vi}>Miễn trừ trách nhiệm</a>.
+        </p>
+      )}
+      <p class="meta"><span class="path">{toolHref(tool)}</span></p>
+    </aside>
+  </div>
+
+  <section>
+    <div class="section-head"><h2>{en ? 'Other tools' : 'Công cụ khác'}</h2><a href={PATH.tools[lang]}>{en ? 'All tools →' : 'Tất cả công cụ →'}</a></div>
+    <div class="grid reveal">
+      {others.map((o) => (
+        <article class="card">
+          <span class="icon-badge app-badge" style={`--g:${groupOf(o.group).color}`}><Icon name={o.icon} /></span>
+          <a class="stretch" href={toolPage(o, lang)}><h3>{toolText(o, lang).name}</h3></a>
+          <p>{toolText(o, lang).summary}</p>
+          <span class="go"><Icon name="arrow" /></span>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>

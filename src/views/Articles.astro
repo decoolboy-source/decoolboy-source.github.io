@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { publishedPosts, readingMinutes, postPath, typeLabel, type PostType } from '../data/posts';
+import { PATH, T, type Lang } from '../data/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+const en = lang === 'en';
+const posts = await publishedPosts(lang);
+const fmt = new Intl.DateTimeFormat(t.locale, { dateStyle: 'medium', timeZone: 'Asia/Ho_Chi_Minh' });
+// Bộ lọc theo loại bài bằng radio + CSS (không JavaScript); chỉ hiện loại có bài.
+const types = (['ky-thuat', 'huong-dan', 'gioi-thieu'] as PostType[]).filter((k) => posts.some((p) => p.data.loai === k));
+const count = (k: PostType) => posts.filter((p) => p.data.loai === k).length;
+---
+<Base
+  lang={lang}
+  alt={PATH.articles[en ? 'vi' : 'en']}
+  title={en ? 'Articles' : 'Bài viết'}
+  description={en
+    ? 'Articles on industrial refrigeration, cold storage and freezing, and HVAC; technical articles cite their standards.'
+    : 'Bài viết về lạnh công nghiệp, kho lạnh – cấp đông, HVAC và hướng dẫn dùng các công cụ tính toán; bài kỹ thuật có ghi căn cứ tiêu chuẩn.'}
+>
+  <header class="page-head">
+    <p class="eyebrow">{en ? 'Articles' : 'Bài viết'}</p>
+    <h1>{en ? 'Articles' : 'Bài viết'}</h1>
+    <p class="lead">
+      {en
+        ? 'Original content. Every coefficient and formula in a technical article cites its source (ASHRAE, ISO, IEC, TCVN…). Tool user guides are in Vietnamese on the '
+        : 'Nội dung tự viết. Bài kỹ thuật có hệ số, công thức đều ghi căn cứ (TCVN, QCVN, ASHRAE, ASME, ISO).'}
+      {en && <><a href={PATH.articles.vi} hreflang="vi">Vietnamese site</a>.</>}
+    </p>
+  </header>
+  {posts.length === 0 ? (
+    <p class="empty">{en ? 'The first articles are being prepared.' : 'Bài viết đầu tiên đang được chuẩn bị.'}</p>
+  ) : (
+    <div class="post-filter">
+      <input class="sr-only" type="radio" name="loai-bai" id="loc-tat-ca" checked />
+      {types.map((k) => <input class="sr-only" type="radio" name="loai-bai" id={`loc-${k}`} />)}
+      <div class="tab-list" aria-hidden={types.length < 2 ? 'true' : undefined}>
+        <label for="loc-tat-ca">{en ? 'All' : 'Tất cả'} <span class="count">{posts.length}</span></label>
+        {types.map((k) => <label for={`loc-${k}`}>{t.type[k]} <span class="count">{count(k)}</span></label>)}
+      </div>
+      <h2 class="sr-only">{en ? 'Article list' : 'Danh sách bài viết'}</h2>
+      <div class="grid reveal">
+        {posts.map((post) => (
+          <article class="card" data-loai={post.data.loai}>
+            <span class="tag alt">{typeLabel(post, lang)}</span>
+            <a class="stretch" href={postPath(post, lang)}><h3>{post.data.title}</h3></a>
+            <p>{post.data.description}</p>
+            <p class="meta"><time datetime={post.data.ngayDang.toISOString()}>{fmt.format(post.data.ngayDang)}</time><span>{t.minutes(readingMinutes(post))}</span></p>
+            <span class="go"><Icon name="arrow" /></span>
+          </article>
+        ))}
+      </div>
+    </div>
+  )}
+</Base>

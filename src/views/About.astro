@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import { siteOf } from '../data/site';
+import { personDoc, breadcrumb } from '../data/schema';
+import { PATH, T, type Lang } from '../data/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const SITE = siteOf(lang);
+const t = T[lang];
+const en = lang === 'en';
+const ld = [
+  personDoc(Astro.site!, lang),
+  breadcrumb(Astro.site!, [{ name: t.nav.home, path: PATH.home[lang] }, { name: t.nav.about, path: PATH.about[lang] }]),
+];
+---
+{en ? (
+<Base lang="en" alt={PATH.about.vi} jsonLd={ld} title="About" description="About Dương Quốc Đệ – engineer in industrial refrigeration, cold storage and freezing, HVAC, MEP and BIM.">
+  <header class="page-head">
+    <p class="eyebrow">Profile</p>
+    <h1>About</h1>
+    <p class="lead">{SITE.name} – industrial refrigeration engineer, currently {SITE.role} at {SITE.company} (Vietnam).</p>
+  </header>
+  <div class="prose">
+    <h2 style="margin-top:0">Work</h2>
+    <p>
+      Turnkey industrial refrigeration projects for seafood, agricultural and food processing plants and logistics
+      cold stores: site survey, concept, design, cost estimating and tendering through to installation and handover.
+    </p>
+    <h2>Fields</h2>
+    <ul>
+      <li>Industrial refrigeration, cold storage and freezing</li>
+      <li>HVAC and ventilation</li>
+      <li>MEP coordination, BIM models</li>
+      <li>Cost estimating and tendering</li>
+    </ul>
+    <p>Details on the <a href={PATH.expertise.en}>Expertise</a> page.</p>
+    <h2>Self-developed tools</h2>
+    <p>
+      Alongside project work I write web applications (PWAs) for preliminary calculations and equipment lookup. They run
+      on a phone and keep working without a network connection. See <a href={PATH.tools.en}>Tools</a>.
+    </p>
+    <p class="note">This page is being expanded: career history, qualifications and certificates will be added later.</p>
+  </div>
+</Base>
+) : (
+<Base lang="vi" alt={PATH.about.en} jsonLd={ld} title="Giới thiệu" description="Giới thiệu Dương Quốc Đệ – kỹ sư lạnh công nghiệp, kho lạnh – cấp đông, HVAC, MEP và BIM.">
+  <header class="page-head">
+    <p class="eyebrow">Hồ sơ</p>
+    <h1>Giới thiệu</h1>
+    <p class="lead">{SITE.name} – kỹ sư lạnh công nghiệp, hiện là {SITE.role} tại {SITE.company}.</p>
+  </header>
+  <div class="prose">
+    <h2 style="margin-top:0">Công việc</h2>
+    <p>
+      Tham gia các dự án lạnh công nghiệp trọn gói cho nhà máy chế biến thủy sản, nông sản – thực phẩm và kho lạnh
+      logistics: từ khảo sát, lập phương án, thiết kế, dự toán – đấu thầu đến triển khai và chuyển giao.
+    </p>
+    <h2>Lĩnh vực</h2>
+    <ul>
+      <li>Lạnh công nghiệp, kho lạnh – cấp đông</li>
+      <li>HVAC và thông gió</li>
+      <li>MEP, mô hình BIM</li>
+      <li>Dự toán – đấu thầu</li>
+    </ul>
+    <p>Chi tiết xem tại <a href={PATH.expertise.vi}>Lĩnh vực chuyên môn</a>.</p>
+    <h2>Công cụ tự phát triển</h2>
+    <p>
+      Ngoài công việc dự án, tôi tự viết một số ứng dụng web (PWA) phục vụ tính toán sơ bộ và tra cứu thiết bị,
+      dùng được trên điện thoại và khi không có mạng. Danh sách tại <a href={PATH.tools.vi}>Công cụ</a>.
+    </p>
+    <p class="note">Trang đang được bổ sung: quá trình công tác, bằng cấp và chứng chỉ sẽ cập nhật sau.</p>
+  </div>
+</Base>
+)}

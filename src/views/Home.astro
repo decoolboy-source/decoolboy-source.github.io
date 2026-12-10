@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { getCollection } from 'astro:content';
+import { siteOf, PROJECT_ICON } from '../data/site';
+import { TOOLS, groupLabel, groupOf, toolPage, toolText } from '../data/tools';
+import { website, personDoc } from '../data/schema';
+import { publishedPosts, postPath, typeLabel } from '../data/posts';
+import { PATH, T, type Lang } from '../data/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const SITE = siteOf(lang);
+const t = T[lang];
+const en = lang === 'en';
+
+const projects = (await getCollection('du-an')).sort((a, b) => a.data.thuTu - b.data.thuTu);
+const allPosts = await publishedPosts(lang);
+// Trang chủ ưu tiên bài kỹ thuật và giới thiệu; bài hướng dẫn xem ở danh sách bài viết.
+const posts = allPosts.filter((p) => p.data.loai !== 'huong-dan').slice(0, 3);
+const totalProjects = projects.reduce((n, p) => n + p.data.soDuAn, 0);
+const regions = [...new Set(projects.flatMap((p) => p.data.vung))];
+const featuredTools = ['CSHLCaculator', 'IrsWorkflows', 'ACHLCaculation']
+  .map((r) => TOOLS.find((x) => x.repo === r))
+  .filter((x) => x !== undefined);
+const projHref = (p: (typeof projects)[number]) => (en ? `/en/projects/${p.data.en.slug}/` : `/du-an/${p.id}/`);
+---
+<Base lang={lang} alt={PATH.home[en ? 'vi' : 'en']} jsonLd={[website(Astro.site!, lang), personDoc(Astro.site!, lang)]}>
+  <div class="hero">
+    <p class="eyebrow">{en ? 'Industrial refrigeration · Cold storage – Freezing · HVAC · MEP · BIM' : 'Lạnh công nghiệp · Kho lạnh – Cấp đông · HVAC · MEP · BIM'}</p>
+    <h1>{SITE.name}</h1>
+    {en ? (
+      <p class="lead">
+        Industrial refrigeration engineer, {SITE.role} at {SITE.company} (Vietnam). Consulting, design and delivery
+        of refrigeration plants, cold storage and freezing, HVAC and MEP for food processing plants and logistics cold stores.
+      </p>
+    ) : (
+      <p class="lead">
+        Kỹ sư lạnh công nghiệp, {SITE.role} – {SITE.company}. Tư vấn, thiết kế và triển khai
+        hệ thống lạnh, kho lạnh – cấp đông, HVAC và MEP cho nhà máy chế biến và kho logistics.
+      </p>
+    )}
+    <div class="actions">
+      <a class="btn primary" href={PATH.projects[lang]}>{en ? 'Selected projects' : 'Xem dự án tiêu biểu'}</a>
+      <a class="btn" href={PATH.tools[lang]}>{en ? 'Engineering tools' : 'Công cụ tính toán'}</a>
+    </div>
+    <span class="hero-flake"><Icon name="snow" /></span>
+  </div>
+
+  <div class="stats reveal" aria-label={en ? 'Key figures' : 'Số liệu tóm tắt'}>
+    <div class="stat"><b>{totalProjects}</b><span>{en ? 'selected projects' : 'dự án tiêu biểu'}</span></div>
+    <div class="stat"><b>{regions.length}</b><span>{en ? 'regions with projects' : 'khu vực đã thực hiện dự án'}</span></div>
+    <div class="stat"><b>{TOOLS.length}</b><span>{en ? 'self-developed tools' : 'công cụ tự phát triển'}</span></div>
+    <div class="stat"><b>{allPosts.length}</b><span>{en ? 'articles' : 'bài viết'}</span></div>
+  </div>
+
+  <section>
+    <div class="section-head">
+      <h2>{en ? 'Selected projects' : 'Dự án tiêu biểu'}</h2>
+      <a href={PATH.projects[lang]}>{t.allProjects}</a>
+    </div>
+    <div class="grid reveal">
+      {projects.map((p) => (
+        <article class="card">
+          <span class="icon-badge"><Icon name={PROJECT_ICON[p.id] ?? 'snow'} /></span>
+          <a class="stretch" href={projHref(p)}><h3>{en ? p.data.en.title : p.data.title}</h3></a>
+          <p>{(en ? p.data.en.vung : p.data.vung).join(', ')}</p>
+          <p class="meta"><span>{t.projectsCount(p.data.soDuAn)}</span><span>{p.data.namBatDau}–{p.data.namKetThuc}</span></p>
+          <span class="go"><Icon name="arrow" /></span>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>{en ? 'Self-developed tools' : 'Công cụ tự phát triển'}</h2>
+      <a href={PATH.tools[lang]}>{t.allTools(TOOLS.length)}</a>
+    </div>
+    <div class="grid reveal">
+      {featuredTools.map((x) => (
+        <article class="card">
+          <span class="icon-badge app-badge" style={`--g:${groupOf(x.group).color}`}><Icon name={x.icon} /></span>
+          <a class="stretch" href={toolPage(x, lang)}><h3>{toolText(x, lang).name}</h3></a>
+          <p>{toolText(x, lang).summary}</p>
+          <p class="meta"><span class="tag group-tag" style={`--g:${groupOf(x.group).color}`}>{groupLabel(x.group, lang)}</span></p>
+          <span class="go"><Icon name="arrow" /></span>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>{en ? 'Articles' : 'Bài viết'}</h2>
+      <a href={PATH.articles[lang]}>{t.allArticles}</a>
+    </div>
+    {posts.length === 0 ? (
+      <p class="empty">{en ? 'The first articles are being prepared.' : 'Bài viết đầu tiên đang được chuẩn bị.'}</p>
+    ) : (
+      <div class="grid reveal">
+        {posts.map((post) => (
+          <article class="card">
+            <span class="tag alt">{typeLabel(post, lang)}</span>
+            <a class="stretch" href={postPath(post, lang)}><h3>{post.data.title}</h3></a>
+            <p>{post.data.description}</p>
+            <span class="go"><Icon name="arrow" /></span>
+          </article>
+        ))}
+      </div>
+    )}
+  </section>
+</Base>

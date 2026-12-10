@@ -15,6 +15,24 @@ hangMuc:
   - Máy mạ băng, tái đông
   - Kho lạnh bảo quản thành phẩm
 thuTu: 1
+en:
+  slug: seafood-processing-plants
+  title: Seafood processing plants
+  description: Industrial refrigeration and freezing equipment for seafood processing plants in the Mekong Delta and one international project.
+  loaiHinh: Seafood processing plant
+  vung:
+    - Mekong Delta
+    - International (Myanmar)
+  hangMuc:
+    - Industrial refrigeration system
+    - IQF freezing, mesh-belt / steel-belt
+    - Plate freezers, air-blast freezers
+    - Glazing and refreezing
+    - Finished-product cold store
+  body: |
+    The largest group of projects: fish and shrimp processing plants for export. The scope usually covers the central refrigeration plant, freezing lines, glazing and refreezing, and the finished-product cold store.
+
+    Detailed figures for each plant (refrigeration capacity, refrigerant, output in tonnes per batch) are being compiled and will be published in rounded form, without identifying any specific plant.
 ---
 
 Nhóm dự án lớn nhất: nhà máy chế biến cá và tôm xuất khẩu. Phạm vi thường gồm hệ thống lạnh trung tâm, dây chuyền cấp đông, mạ băng – tái đông và kho lạnh thành phẩm.

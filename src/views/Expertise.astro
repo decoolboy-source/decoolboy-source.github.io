@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import type { IconName } from '../data/icons';
+import { PATH, type Lang } from '../data/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+
+const areas: { icon: IconName; vi: [string, string]; en: [string, string] }[] = [
+  {
+    icon: 'snow',
+    vi: ['Lạnh công nghiệp', 'Hệ thống lạnh trung tâm cho nhà máy chế biến: lựa chọn chu trình, máy nén, thiết bị ngưng tụ và bay hơi phù hợp tải và điều kiện vận hành.'],
+    en: ['Industrial refrigeration', 'Central refrigeration plants for processing factories: choice of cycle, compressors, condensers and evaporators to suit the load and operating conditions.'],
+  },
+  {
+    icon: 'warehouse',
+    vi: ['Kho lạnh – Cấp đông IQF', 'Kho lạnh bảo quản, kho logistics; dây chuyền cấp đông IQF băng lưới, băng thép, tủ đông tiếp xúc, tủ đông gió, mạ băng và tái đông.'],
+    en: ['Cold storage – IQF freezing', 'Storage and logistics cold stores; IQF lines with mesh or steel belts, plate freezers, air-blast freezers, glazing and refreezing.'],
+  },
+  {
+    icon: 'wind',
+    vi: ['HVAC & Thông gió', 'Điều hòa không khí và thông gió cho nhà xưởng, phòng sạch, phòng điện và trung tâm dữ liệu.'],
+    en: ['HVAC & ventilation', 'Air conditioning and ventilation for factories, cleanrooms, electrical rooms and data centers.'],
+  },
+  {
+    icon: 'layers',
+    vi: ['MEP / BIM Revit', 'Phối hợp các hệ cơ điện trong nhà máy; dựng mô hình BIM trên Revit để kiểm tra va chạm và bóc khối lượng.'],
+    en: ['MEP / BIM Revit', 'Coordination of building services in factories; BIM models in Revit for clash detection and quantity take-off.'],
+  },
+  {
+    icon: 'calc',
+    vi: ['Dự toán – Đấu thầu', 'Bóc tách khối lượng, lập dự toán và hồ sơ chào thầu cho các gói lạnh công nghiệp, HVAC và MEP.'],
+    en: ['Estimating – Tendering', 'Quantity take-off, cost estimates and tender documents for industrial refrigeration, HVAC and MEP packages.'],
+  },
+  {
+    icon: 'sun',
+    vi: ['Điện mặt trời', 'Hệ điện mặt trời áp mái cho nhà máy và kho lạnh nhằm giảm chi phí điện vận hành.'],
+    en: ['Solar power', 'Rooftop solar systems for factories and cold stores to cut operating electricity costs.'],
+  },
+];
+---
+<Base
+  lang={lang}
+  alt={PATH.expertise[en ? 'vi' : 'en']}
+  title={en ? 'Expertise' : 'Lĩnh vực chuyên môn'}
+  description={en
+    ? 'Industrial refrigeration, cold storage and IQF freezing, HVAC, MEP/BIM, estimating and tendering, and solar power.'
+    : 'Lạnh công nghiệp, kho lạnh – cấp đông IQF, HVAC, MEP/BIM, dự toán – đấu thầu và điện mặt trời.'}
+>
+  <header class="page-head">
+    <p class="eyebrow">{en ? 'Expertise' : 'Chuyên môn'}</p>
+    <h1>{en ? 'Areas of expertise' : 'Lĩnh vực chuyên môn'}</h1>
+    <p class="lead">{en ? 'The six main areas of work in the projects I have taken part in.' : 'Sáu mảng việc chính trong các dự án đã tham gia.'}</p>
+  </header>
+  <h2 class="sr-only">{en ? 'Areas' : 'Các lĩnh vực'}</h2>
+  <div class="grid reveal">
+    {areas.map((a) => (
+      <article class="card lift">
+        <span class="icon-badge"><Icon name={a.icon} /></span>
+        <h3>{a[lang][0]}</h3>
+        <p>{a[lang][1]}</p>
+      </article>
+    ))}
+  </div>
+</Base>

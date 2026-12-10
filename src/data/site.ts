@@ -1,4 +1,5 @@
 import type { IconName } from './icons';
+import type { Lang } from './i18n';
 
 export const SITE = {
   name: 'Dương Quốc Đệ',
@@ -9,14 +10,17 @@ export const SITE = {
   company: 'Công ty TNHH Kỹ thuật và Thương mại Dịch vụ NASA',
 };
 
-export const NAV = [
-  { href: '/gioi-thieu/', label: 'Giới thiệu' },
-  { href: '/chuyen-mon/', label: 'Chuyên môn' },
-  { href: '/du-an/', label: 'Dự án' },
-  { href: '/cong-cu/', label: 'Công cụ' },
-  { href: '/bai-viet/', label: 'Bài viết' },
-  { href: '/lien-he/', label: 'Liên hệ' },
-];
+export const SITE_EN = {
+  name: 'Dương Quốc Đệ',
+  title: 'Dương Quốc Đệ – Industrial Refrigeration Engineer',
+  description:
+    'Professional profile in industrial refrigeration, cold storage and freezing, HVAC, MEP and BIM. Selected projects, technical articles and self-developed engineering tools.',
+  role: 'Deputy Director of Sales',
+  // Giữ tên pháp lý tiếng Việt cho tới khi có tên tiếng Anh chính thức của công ty.
+  company: 'Công ty TNHH Kỹ thuật và Thương mại Dịch vụ NASA',
+};
+
+export const siteOf = (lang: Lang) => (lang === 'en' ? SITE_EN : SITE);
 
 // Biểu tượng theo slug nhóm dự án.
 export const PROJECT_ICON: Record<string, IconName> = {

@@ -1,6 +1,6 @@
 import type { IconName } from './icons';
 
-// Dự án năm 2026, hiện trên tab "2026" của trang /du-an/.
+// Dự án năm 2026, hiện trên tab "2026" của trang /du-an/ (và /en/projects/).
 // href là link tuyệt đối tới repo trên cùng origin (repo phải có trong bảng mục 6 CLAUDE.md).
 export const DU_AN_2026: {
   title: string;
@@ -9,6 +9,7 @@ export const DU_AN_2026: {
   icon: IconName;
   anh?: string; // ảnh chụp mô hình trong public/, không có logo/tên CĐT
   meta: string[];
+  en: { title: string; description: string; meta: string[] };
 }[] = [
   {
     title: 'Nhà máy chế biến hàu – mô hình 3D sơ bộ',
@@ -18,5 +19,11 @@ export const DU_AN_2026: {
     icon: 'layers',
     anh: '/images/du-an/nha-may-che-bien-hau-3d.webp',
     meta: ['2026', 'Quảng Ninh', 'NH₃', 'Mô hình 3D'],
+    en: {
+      title: 'Oyster processing plant – preliminary 3D model',
+      description:
+        '3D model of the process layout, –20 °C cold store, 500 kg/h IQF, NH₃ machine room and a two-storey office block. View and rotate it directly in the browser (model labels in Vietnamese).',
+      meta: ['2026', 'Quang Ninh', 'NH₃', '3D model'],
+    },
   },
 ];

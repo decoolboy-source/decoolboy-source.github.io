@@ -1,0 +1,10 @@
+---
+import View from '../../../views/Tool.astro';
+import { TOOLS, type Tool } from '../../../data/tools';
+
+export function getStaticPaths() {
+  return TOOLS.map((tool) => ({ params: { slug: tool.slugEn }, props: { tool } }));
+}
+const { tool } = Astro.props as { tool: Tool };
+---
+<View lang="en" tool={tool} />

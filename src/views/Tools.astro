@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { TOOLS, GROUPS, groupOf, toolHref, toolImage, toolPage, toolText } from '../data/tools';
+import { breadcrumb } from '../data/schema';
+import { PATH, T, type Lang } from '../data/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+const en = lang === 'en';
+const groups = GROUPS.filter((g) => TOOLS.some((x) => x.group === g.id));
+const site = Astro.site!;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: en ? 'Self-developed tools' : 'Công cụ tự phát triển',
+    itemListElement: TOOLS.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(toolPage(x, lang), site).href, name: toolText(x, lang).name })),
+  },
+  breadcrumb(site, [{ name: t.nav.home, path: PATH.home[lang] }, { name: t.nav.tools, path: PATH.tools[lang] }]),
+];
+---
+<Base
+  lang={lang}
+  alt={PATH.tools[en ? 'vi' : 'en']}
+  title={en ? 'Self-developed tools' : 'Công cụ tự phát triển'}
+  description={en
+    ? 'Installable web apps (PWA) for cold room and HVAC load calculation and refrigeration equipment selection, usable offline.'
+    : 'Ứng dụng web (PWA) tính toán tải nhiệt kho lạnh, HVAC và tra cứu thiết bị lạnh, dùng được khi không có mạng.'}
+  jsonLd={jsonLd}
+>
+  <header class="page-head">
+    <p class="eyebrow">{t.nav.tools}</p>
+    <h1>{en ? 'Self-developed tools' : 'Công cụ tự phát triển'}</h1>
+    <p class="lead">
+      {en
+        ? 'Web apps that install on a phone or computer (PWA) and work offline. Each tool is a separate app; the data you enter stays in the browser on your own device. Most tools have a Vietnamese and English interface.'
+        : 'Ứng dụng web cài được lên điện thoại, máy tính (PWA) và dùng được khi không có mạng. Mỗi công cụ là một ứng dụng riêng; dữ liệu anh/chị nhập chỉ lưu trong trình duyệt trên thiết bị của mình.'}
+    </p>
+  </header>
+
+  {en ? (
+    <p class="note">
+      <strong>Disclaimer:</strong> results from these tools are for preliminary reference only and do not replace a
+      checked and approved design. Users must verify the input data, coefficients and standards that apply to their own
+      project. See the <a href={PATH.policy.en}>disclaimer</a> and the <a href={PATH.articles.en}>articles</a>.
+    </p>
+  ) : (
+    <p class="note">
+      <strong>Miễn trừ:</strong> kết quả từ các công cụ chỉ để tham khảo sơ bộ, không thay thế thiết kế có thẩm tra.
+      Người dùng tự kiểm tra số liệu đầu vào, hệ số và tiêu chuẩn áp dụng cho công trình của mình.
+      Xem thêm <a href={PATH.policy.vi}>Miễn trừ trách nhiệm</a>, bài{' '}
+      <a href="/bai-viet/bo-cong-cu-tinh-toan/">giới thiệu bộ công cụ</a> và các bài hướng dẫn sử dụng từng công cụ.
+    </p>
+  )}
+
+  {groups.map((g) => (
+    <section>
+      <div class="section-head"><h2><span class="group-dot" style={`--g:${g.color}`}></span>{en ? g.labelEn : g.label}</h2></div>
+      <div class="grid reveal">
+        {TOOLS.filter((x) => x.group === g.id).map((x) => (
+          <article class="card tool-card">
+            <img class="thumb" src={toolImage(x)} width="1280" height="800" alt="" loading="lazy" decoding="async" />
+            <div class="tool-card-body">
+              <span class="icon-badge app-badge" style={`--g:${groupOf(x.group).color}`}><Icon name={x.icon} /></span>
+              <a class="stretch" href={toolPage(x, lang)}><h3>{toolText(x, lang).name}</h3></a>
+              <p>{toolText(x, lang).summary}</p>
+              <p class="meta tool-links">
+                <span>{t.seeIntro}</span>
+                <a class="open-link" href={toolHref(x)}>{t.openTool}</a>
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+</Base>
