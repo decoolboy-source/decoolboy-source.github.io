@@ -19,7 +19,7 @@ const count = (k: PostType) => posts.filter((p) => p.data.loai === k).length;
   alt={PATH.articles[en ? 'vi' : 'en']}
   title={en ? 'Articles' : 'Bài viết'}
   description={en
-    ? 'Articles on industrial refrigeration, cold storage and freezing, and HVAC; technical articles cite their standards.'
+    ? 'Articles on industrial refrigeration, cold storage and freezing, HVAC, and guides to the calculation tools; technical articles cite their standards.'
     : 'Bài viết về lạnh công nghiệp, kho lạnh – cấp đông, HVAC và hướng dẫn dùng các công cụ tính toán; bài kỹ thuật có ghi căn cứ tiêu chuẩn.'}
 >
   <header class="page-head">
@@ -27,9 +27,8 @@ const count = (k: PostType) => posts.filter((p) => p.data.loai === k).length;
     <h1>{en ? 'Articles' : 'Bài viết'}</h1>
     <p class="lead">
       {en
-        ? 'Original content. Every coefficient and formula in a technical article cites its source (ASHRAE, ISO, IEC, TCVN…). Tool user guides are in Vietnamese on the '
+        ? 'Original content. Every coefficient and formula in a technical article cites its source (ASHRAE, ISO, IEC, TCVN…). Each tool has an English user guide; where a tool’s interface is still Vietnamese-only, the guide gives the Vietnamese labels in brackets.'
         : 'Nội dung tự viết. Bài kỹ thuật có hệ số, công thức đều ghi căn cứ (TCVN, QCVN, ASHRAE, ASME, ISO).'}
-      {en && <><a href={PATH.articles.vi} hreflang="vi">Vietnamese site</a>.</>}
     </p>
   </header>
   {posts.length === 0 ? (

@@ -13,7 +13,8 @@ Ngôn ngữ: tiếng Việt ở gốc (mọi đường dẫn tiếng Việt gi�
 - Nội dung trang nằm ở `src/views/*.astro`, nhận `lang`; `src/pages/*` (tiếng Việt) và `src/pages/en/*` chỉ gọi view.
 - Chữ giao diện và đường dẫn hai ngôn ngữ ở `src/data/i18n.ts`. Base.astro nhận `lang` và `alt` (trang tương ứng ở ngôn ngữ kia) để vẽ nút VI ⇄ EN và thẻ `hreflang`.
 - Công cụ: trường `slugEn` và `en` trong `src/data/tools.ts`; dự án: khối `en` trong frontmatter `src/content/du-an/*.md`.
-- Bài tiếng Anh ở `src/content/articles-en/`, trường `vi` là slug bài tiếng Việt tương ứng. Bài chưa có bản dịch thì nút chuyển ngôn ngữ dẫn về danh sách bài.
+- Bài tiếng Anh ở `src/content/articles-en/`, trường `vi` là slug bài tiếng Việt tương ứng. Bài chưa có bản dịch thì nút chuyển ngôn ngữ dẫn về danh sách bài. Từ 11/12/2026 mọi bài tiếng Việt đều có bản tiếng Anh; bài mới viết cả hai bản.
+- Bài hướng dẫn tiếng Anh vẫn ghi `congCu` bằng slug tiếng Việt của công cụ; trang `/en/tools/<slugEn>/` tự dẫn sang bài hướng dẫn tiếng Anh (chưa có thì dẫn bài tiếng Việt). Link trong bài tiếng Anh trỏ `/en/articles/...`, `/en/tools/...`.
 - Thêm trang mới phải thêm cả hai ngôn ngữ (hoặc ghi rõ trang chỉ có một ngôn ngữ).
 
 ## 2. Công nghệ

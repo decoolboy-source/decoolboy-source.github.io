@@ -14,8 +14,13 @@ const x = toolText(tool, lang);
 const others = TOOLS.filter((o) => o.slug !== tool.slug && o.group === tool.group)
   .concat(TOOLS.filter((o) => o.slug !== tool.slug && o.group !== tool.group))
   .slice(0, 3);
-// Bài hướng dẫn sử dụng (tiếng Việt) gắn với công cụ qua trường congCu.
-const guide = (await publishedPosts('vi')).find((p) => p.data.loai === 'huong-dan' && p.data.congCu === tool.slug);
+// Bài hướng dẫn sử dụng gắn với công cụ qua trường congCu (slug tiếng Việt của công cụ, dùng cho cả bài tiếng Anh).
+// Trang tiếng Anh ưu tiên bài tiếng Anh, chưa có thì dẫn về bài tiếng Việt.
+const findGuide = async (l: Lang) =>
+  (await publishedPosts(l)).find((p) => p.data.loai === 'huong-dan' && p.data.congCu === tool.slug);
+const guideEn = en ? await findGuide('en') : undefined;
+const guideLang: Lang = guideEn ? 'en' : 'vi';
+const guide = guideEn ?? (await findGuide('vi'));
 const site = Astro.site!;
 const jsonLd = [
   {
@@ -48,7 +53,7 @@ const jsonLd = [
       <p class="lead">{x.summary}</p>
       <div class="actions">
         <a class="btn primary" href={toolHref(tool)}>{t.openTool}</a>
-        {guide && <a class="btn" href={postPath(guide, 'vi')} hreflang="vi">{en ? 'User guide (Vietnamese)' : 'Hướng dẫn sử dụng'}</a>}
+        {guide && <a class="btn" href={postPath(guide, guideLang)} hreflang={guideLang}>{en ? (guideEn ? 'User guide' : 'User guide (Vietnamese)') : 'Hướng dẫn sử dụng'}</a>}
         <a class="btn" href={PATH.tools[lang]}>{en ? 'Other tools' : 'Các công cụ khác'}</a>
       </div>
     </div>

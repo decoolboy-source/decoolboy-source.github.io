@@ -52,7 +52,7 @@ All the electrical power of the evaporator fans ends up as heat in the room. In 
 
 ### 6. Defrost
 
-Only part of the heat supplied for defrosting actually melts frost; the rest warms the coil and escapes into the room, which then has to be removed after each defrost. Defrost methods and frequency are covered in the Vietnamese article [Xả băng dàn lạnh](/bai-viet/xa-bang-dan-lanh/).
+Only part of the heat supplied for defrosting actually melts frost; the rest warms the coil and escapes into the room, which then has to be removed after each defrost. Defrost methods and frequency are covered in [Evaporator defrost](/en/articles/evaporator-defrost/).
 
 ## From daily load to machine capacity
 

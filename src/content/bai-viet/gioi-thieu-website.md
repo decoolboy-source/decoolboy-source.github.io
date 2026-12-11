@@ -3,7 +3,7 @@ title: Website này có gì và được làm ra sao
 description: Mục đích của website, cách tổ chức nội dung, nguyên tắc công bố thông tin dự án và cách website được xây dựng.
 loai: gioi-thieu
 ngayDang: 2026-11-15
-ngayCapNhat: 2026-12-10
+ngayCapNhat: 2026-12-11
 ---
 
 Website này là hồ sơ nghề nghiệp của tôi và là lối vào các công cụ tính toán tôi tự phát triển. Bài này giải thích ngắn gọn website có gì, nội dung được công bố theo nguyên tắc nào và phía sau nó vận hành ra sao.
@@ -45,4 +45,4 @@ Các công cụ tính toán là những ứng dụng riêng, tách khỏi websit
 
 ## Sắp tới
 
-Tôi sẽ bổ sung dần thông số từng nhóm dự án (ở dạng làm tròn), các bài kỹ thuật chuyên sâu hơn và bản tiếng Anh của các bài còn lại. Nếu anh/chị thấy nội dung nào chưa chính xác hoặc muốn trao đổi, xin liên hệ qua [namecard](/namecard/).
+Tôi sẽ bổ sung dần thông số từng nhóm dự án (ở dạng làm tròn), và các bài kỹ thuật chuyên sâu hơn. Mọi bài viết đều có bản tiếng Anh. Nếu anh/chị thấy nội dung nào chưa chính xác hoặc muốn trao đổi, xin liên hệ qua [namecard](/namecard/).
