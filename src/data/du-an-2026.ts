@@ -26,4 +26,19 @@ export const DU_AN_2026: {
       meta: ['2026', 'Quang Ninh', 'NH₃', '3D model'],
     },
   },
+  {
+    title: 'Mô hình 3D vận hành doanh nghiệp – 14 quy trình ISO',
+    description:
+      'Tòa nhà 2 tầng mô phỏng các phòng ban của NASA theo 14 quy trình ISO: nhân viên di chuyển mang hồ sơ, tờ trình, tiền, vật tư giữa các phòng. Bấm vào phòng để xem chức năng và đề xuất AI agent.',
+    href: '/NasaVanHanh3D/',
+    icon: 'workflow',
+    anh: '/images/du-an/mo-hinh-van-hanh-nasa-3d.webp',
+    meta: ['2026', 'ISO 9001', 'AI agent', 'Mô hình 3D'],
+    en: {
+      title: 'Company operations 3D model – 14 ISO processes',
+      description:
+        'A two-storey building simulating NASA departments across 14 ISO processes: staff carry documents, approvals, payments and materials between departments. Click a department to see its role and the proposed AI agent (model labels in Vietnamese).',
+      meta: ['2026', 'ISO 9001', 'AI agent', '3D model'],
+    },
+  },
 ];
